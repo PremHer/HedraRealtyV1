@@ -312,6 +312,18 @@ model Lote {
   status     UnitStatus @default(DISPONIBLE)
   ubicacion  String? // Coordenadas GeoJSON para PostGIS
 
+  // Dimensiones en metros
+  dimensionFrente    Float?
+  dimensionFondo     Float?
+  dimensionIzquierda Float?
+  dimensionDerecha   Float?
+
+  // Linderos
+  linderoFrente    String?
+  linderoFondo     String?
+  linderoIzquierda String?
+  linderoDerecha   String?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

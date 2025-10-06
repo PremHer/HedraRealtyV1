@@ -5,7 +5,10 @@ import { LoginPage } from './pages/auth/LoginPage';
 import { DashboardPage } from './pages/dashboard/DashboardPage';
 import { EmpresasPage } from './pages/empresas/EmpresasPage';
 import { ProyectosPage } from './pages/proyectos/ProyectosPage';
+import { ProyectoDetailPage } from './pages/proyectos/ProyectoDetailPage';
 import { UsersPage } from './pages/users/UsersPage';
+import { ClientesPage } from './pages/clientes/ClientesPage';
+import { LotesPage } from './pages/lotes/LotesPage';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 import { MainLayout } from './components/layout/MainLayout';
 
@@ -26,7 +29,10 @@ function App() {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/empresas" element={<EmpresasPage />} />
             <Route path="/proyectos" element={<ProyectosPage />} />
+            <Route path="/proyectos/:id" element={<ProyectoDetailPage />} />
             <Route path="/usuarios" element={<UsersPage />} />
+            <Route path="/clientes" element={<ClientesPage />} />
+            <Route path="/lotes" element={<LotesPage />} />
           </Route>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />

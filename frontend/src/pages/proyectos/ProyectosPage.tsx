@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { FolderKanban, Plus, Trash2, MapPin, Edit } from 'lucide-react';
 import { proyectoService } from '../../services/proyectoService';
 import { toast } from 'sonner';
@@ -23,6 +24,7 @@ const statusColors = {
 
 export function ProyectosPage() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [proyectos, setProyectos] = useState<Proyecto[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -135,7 +137,8 @@ export function ProyectosPage() {
             {proyectos.map((proyecto) => (
               <div
                 key={proyecto.id}
-                className="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition"
+                className="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition cursor-pointer"
+                onClick={() => navigate(`/proyectos/${proyecto.id}`)}
               >
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
@@ -158,7 +161,7 @@ export function ProyectosPage() {
                     )}
                   </div>
                   {canManageProyecto(proyecto) && (
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
                       <button
                         onClick={() => handleOpenModal(proyecto)}
                         className="text-blue-600 hover:text-blue-700 p-2 hover:bg-blue-50 rounded"

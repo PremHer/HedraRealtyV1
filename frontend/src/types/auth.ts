@@ -1,6 +1,4 @@
-import { User, UserRole, UserStatus } from './user';
-
-export { User, UserRole, UserStatus };
+import type { User, UserRole } from './user';
 
 export interface LoginRequest {
   email: string;

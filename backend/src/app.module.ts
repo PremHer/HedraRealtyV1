@@ -7,6 +7,9 @@ import { AuthModule } from './modules/auth/auth.module';
 import { EmpresasModule } from './modules/empresas/empresas.module';
 import { ProyectosModule } from './modules/proyectos/proyectos.module';
 import { UsersModule } from './modules/users/users.module';
+import { ClientesModule } from './modules/clientes/clientes.module';
+import { LotesModule } from './modules/lotes/lotes.module';
+import { ManzanasModule } from './modules/manzanas/manzanas.module';
 
 @Module({
   imports: [
@@ -18,6 +21,9 @@ import { UsersModule } from './modules/users/users.module';
     EmpresasModule,
     ProyectosModule,
     UsersModule,
+    ClientesModule,
+    LotesModule,
+    ManzanasModule,
   ],
   controllers: [AppController],
   providers: [AppService],
