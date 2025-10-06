@@ -3,7 +3,11 @@ import { Toaster } from 'sonner';
 import { AuthProvider } from './contexts/AuthContext';
 import { LoginPage } from './pages/auth/LoginPage';
 import { DashboardPage } from './pages/dashboard/DashboardPage';
+import { EmpresasPage } from './pages/empresas/EmpresasPage';
+import { ProyectosPage } from './pages/proyectos/ProyectosPage';
+import { UsersPage } from './pages/users/UsersPage';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
+import { MainLayout } from './components/layout/MainLayout';
 
 function App() {
   return (
@@ -13,13 +17,17 @@ function App() {
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route
-            path="/dashboard"
             element={
               <ProtectedRoute>
-                <DashboardPage />
+                <MainLayout />
               </ProtectedRoute>
             }
-          />
+          >
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/empresas" element={<EmpresasPage />} />
+            <Route path="/proyectos" element={<ProyectosPage />} />
+            <Route path="/usuarios" element={<UsersPage />} />
+          </Route>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>

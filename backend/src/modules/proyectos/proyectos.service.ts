@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import { Injectable, NotFoundException, BadRequestException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '@/common/prisma/prisma.service';
 import { CreateProyectoDto } from './dto/create-proyecto.dto';
 import { UpdateProyectoDto } from './dto/update-proyecto.dto';
@@ -22,13 +22,22 @@ export class ProyectosService {
 
     // Verificar que el usuario es el representante legal
     if (empresa.representanteLegalId !== userId) {
-      throw new BadRequestException(
-        'Solo el representante legal puede crear proyectos para esta empresa',
+      throw new ForbiddenException(
+        'No tienes permisos para crear proyectos en esta empresa. Solo el representante legal puede hacerlo.',
       );
     }
 
+    // Convertir fechas a Date objects si existen
+    const data: any = { ...createProyectoDto };
+    if (createProyectoDto.fechaInicio) {
+      data.fechaInicio = new Date(createProyectoDto.fechaInicio);
+    }
+    if (createProyectoDto.fechaFinalizacion) {
+      data.fechaFinalizacion = new Date(createProyectoDto.fechaFinalizacion);
+    }
+
     return this.prisma.proyecto.create({
-      data: createProyectoDto,
+      data,
       include: {
         empresa: {
           include: {
@@ -63,6 +72,7 @@ export class ProyectosService {
             id: true,
             razonSocial: true,
             ruc: true,
+            representanteLegalId: true,
           },
         },
         servicios: true,
@@ -130,14 +140,23 @@ export class ProyectosService {
 
     // Verificar que el usuario es el representante legal
     if (proyecto.empresa.representanteLegalId !== userId) {
-      throw new BadRequestException(
-        'Solo el representante legal puede actualizar este proyecto',
+      throw new ForbiddenException(
+        'No tienes permisos para editar este proyecto. Solo el representante legal de la empresa puede editarlo.',
       );
+    }
+
+    // Convertir fechas a Date objects si existen
+    const data: any = { ...updateProyectoDto };
+    if (updateProyectoDto.fechaInicio) {
+      data.fechaInicio = new Date(updateProyectoDto.fechaInicio);
+    }
+    if (updateProyectoDto.fechaFinalizacion) {
+      data.fechaFinalizacion = new Date(updateProyectoDto.fechaFinalizacion);
     }
 
     return this.prisma.proyecto.update({
       where: { id },
-      data: updateProyectoDto,
+      data,
       include: {
         empresa: true,
         servicios: true,
@@ -151,8 +170,8 @@ export class ProyectosService {
 
     // Verificar que el usuario es el representante legal
     if (proyecto.empresa.representanteLegalId !== userId) {
-      throw new BadRequestException(
-        'Solo el representante legal puede eliminar este proyecto',
+      throw new ForbiddenException(
+        'No tienes permisos para eliminar este proyecto. Solo el representante legal de la empresa puede eliminarlo.',
       );
     }
 

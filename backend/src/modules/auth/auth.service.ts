@@ -44,7 +44,7 @@ export class AuthService {
     });
 
     if (existingUser) {
-      throw new ConflictException('El email ya está registrado');
+      throw new ConflictException('El email ya esta registrado');
     }
 
     // Verificar si el DNI ya existe (si se proporciona)
@@ -54,11 +54,11 @@ export class AuthService {
       });
 
       if (existingDni) {
-        throw new ConflictException('El DNI ya está registrado');
+        throw new ConflictException('El DNI ya esta registrado');
       }
     }
 
-    // Hash de la contraseña
+    // Hash de la contrasena
     const hashedPassword = await bcrypt.hash(registerDto.password, 10);
 
     // Crear usuario
@@ -115,7 +115,7 @@ export class AuthService {
       });
 
       if (!user || user.status !== 'ACTIVE') {
-        throw new UnauthorizedException('Token inválido');
+        throw new UnauthorizedException('Token invalido');
       }
 
       const tokens = await this.generateTokens(user.id, user.email, user.role);
@@ -125,7 +125,7 @@ export class AuthService {
         ...tokens,
       };
     } catch (error) {
-      throw new UnauthorizedException('Token inválido o expirado');
+      throw new UnauthorizedException('Token invalido o expirado');
     }
   }
 

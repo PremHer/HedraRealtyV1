@@ -1,32 +1,6 @@
-export enum UserRole {
-  SUPER_ADMIN = 'SUPER_ADMIN',
-  ADMIN = 'ADMIN',
-  GERENTE = 'GERENTE',
-  VENDEDOR = 'VENDEDOR',
-  PROMOTOR = 'PROMOTOR',
-  CAJERO = 'CAJERO',
-  CONTADOR = 'CONTADOR',
-  VISOR = 'VISOR',
-}
+import { User, UserRole, UserStatus } from './user';
 
-export enum UserStatus {
-  ACTIVE = 'ACTIVE',
-  INACTIVE = 'INACTIVE',
-  SUSPENDED = 'SUSPENDED',
-}
-
-export interface User {
-  id: string;
-  email: string;
-  firstName: string;
-  lastName: string;
-  phone?: string;
-  dni?: string;
-  role: UserRole;
-  status: UserStatus;
-  createdAt: string;
-  updatedAt: string;
-}
+export { User, UserRole, UserStatus };
 
 export interface LoginRequest {
   email: string;

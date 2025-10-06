@@ -7,7 +7,7 @@ export class CreateSocioDto {
   @IsNotEmpty({ message: 'El nombre es requerido' })
   nombre: string;
 
-  @ApiProperty({ example: 'Pérez García' })
+  @ApiProperty({ example: 'Perez Garcia' })
   @IsString()
   @IsNotEmpty({ message: 'El apellido es requerido' })
   apellido: string;
@@ -17,9 +17,9 @@ export class CreateSocioDto {
   @IsNotEmpty({ message: 'El DNI es requerido' })
   dni: string;
 
-  @ApiProperty({ example: 50, description: 'Porcentaje de participación (0-100)' })
+  @ApiProperty({ example: 50, description: 'Porcentaje de participacion (0-100)' })
   @IsNumber()
-  @Min(0, { message: 'El porcentaje mínimo es 0' })
-  @Max(100, { message: 'El porcentaje máximo es 100' })
+  @Min(0, { message: 'El porcentaje minimo es 0' })
+  @Max(100, { message: 'El porcentaje maximo es 100' })
   porcentaje: number;
 }

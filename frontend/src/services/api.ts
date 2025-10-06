@@ -29,6 +29,16 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
+    // Si el error es 403, agregar mensaje mas amigable si no viene del backend
+    if (error.response?.status === 403) {
+      if (!error.response?.data?.message) {
+        error.response.data = {
+          ...error.response.data,
+          message: 'No tienes permisos para realizar esta accion',
+        };
+      }
+    }
+
     // Si el error es 401 y no es un retry
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
@@ -54,7 +64,7 @@ api.interceptors.response.use(
         localStorage.setItem('accessToken', accessToken);
         localStorage.setItem('refreshToken', newRefreshToken);
 
-        // Reintentar la petición original
+        // Reintentar la peticion original
         originalRequest.headers.Authorization = `Bearer ${accessToken}`;
         return api(originalRequest);
       } catch (refreshError) {
@@ -69,3 +79,5 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+

@@ -8,7 +8,7 @@ import { LocalAuthGuard } from './guards/local-auth.guard';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { CurrentUser } from '@/common/decorators/current-user.decorator';
 
-@ApiTags('Autenticación')
+@ApiTags('Autenticacion')
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
@@ -23,17 +23,17 @@ export class AuthController {
 
   @Post('login')
   @UseGuards(LocalAuthGuard)
-  @ApiOperation({ summary: 'Iniciar sesión' })
+  @ApiOperation({ summary: 'Iniciar sesion' })
   @ApiResponse({ status: 200, description: 'Login exitoso' })
-  @ApiResponse({ status: 401, description: 'Credenciales inválidas' })
+  @ApiResponse({ status: 401, description: 'Credenciales invalidas' })
   async login(@Body() loginDto: LoginDto, @Request() req) {
     return this.authService.login(req.user);
   }
 
   @Post('refresh')
   @ApiOperation({ summary: 'Refrescar token de acceso' })
-  @ApiResponse({ status: 200, description: 'Token refrescado exitosamente' })
-  @ApiResponse({ status: 401, description: 'Token inválido' })
+  @ApiResponse({ status: 200, description: 'Token renovado exitosamente' })
+  @ApiResponse({ status: 401, description: 'Token invalido' })
   async refresh(@Body() refreshTokenDto: RefreshTokenDto) {
     return this.authService.refreshToken(refreshTokenDto.refreshToken);
   }

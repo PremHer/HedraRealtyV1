@@ -27,7 +27,7 @@ async function bootstrap() {
   // Swagger documentation
   const config = new DocumentBuilder()
     .setTitle('Hedra Realty API')
-    .setDescription('Sistema de Control Interno para Inmobiliarias - Perú')
+    .setDescription('Sistema de Control Interno para Inmobiliarias - Peru')
     .setVersion('1.0')
     .addBearerAuth()
     .build();
@@ -36,8 +36,8 @@ async function bootstrap() {
 
   const port = process.env.PORT || 3000;
   await app.listen(port);
-  console.log(`🚀 Hedra Realty API running on: http://localhost:${port}/api/v1`);
-  console.log(`📚 Swagger docs: http://localhost:${port}/api/docs`);
+  console.log(`[Startup] Hedra Realty API running on: http://localhost:${port}/api/v1`);
+  console.log(`[Startup] Swagger docs: http://localhost:${port}/api/docs`);
 }
 
 bootstrap();

@@ -19,12 +19,19 @@ datasource db {
 enum UserRole {
   SUPER_ADMIN
   ADMIN
+  REPRESENTANTE_LEGAL
   GERENTE
   VENDEDOR
   PROMOTOR
   CAJERO
   CONTADOR
   VISOR
+}
+
+enum Gender {
+  MASCULINO
+  FEMENINO
+  OTRO
 }
 
 enum UserStatus {
@@ -109,6 +116,8 @@ model User {
   lastName  String
   phone     String?
   dni       String?    @unique
+  birthDate DateTime?
+  gender    Gender?
   role      UserRole   @default(VENDEDOR)
   status    UserStatus @default(ACTIVE)
 
@@ -173,11 +182,20 @@ model Proyecto {
   tipo        ProjectType   @default(LOTIZACION)
   status      ProjectStatus @default(PLANIFICACION)
   direccion   String?
+  ciudad      String?
+  provincia   String?
+  departamento String?
+  codigoPostal String?
   ubicacion   String? // Coordenadas GeoJSON para PostGIS
+  areaTotal   Float?
 
   // Avance de obras
   avanceDocumentacion Float @default(0) // 0-100%
   avanceEjecucion     Float @default(0) // 0-100%
+
+  // Fechas
+  fechaInicio       DateTime?
+  fechaFinalizacion DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

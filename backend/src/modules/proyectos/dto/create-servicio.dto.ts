@@ -7,8 +7,9 @@ export class CreateServicioDto {
   @IsNotEmpty({ message: 'El nombre es requerido' })
   nombre: string;
 
-  @ApiProperty({ example: 'Área verde de 2000m2 con juegos infantiles', required: false })
+  @ApiProperty({ example: '??rea verde de 2000m2 con juegos infantiles', required: false })
   @IsString()
   @IsOptional()
   descripcion?: string;
 }
+

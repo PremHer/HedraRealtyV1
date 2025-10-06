@@ -67,10 +67,10 @@ export class ProyectosController {
   }
 
   @Delete(':id')
-  @Roles(UserRole.SUPER_ADMIN, UserRole.ADMIN)
-  @ApiOperation({ summary: 'Eliminar proyecto (requiere ser representante legal)' })
+  @ApiOperation({ summary: 'Eliminar proyecto (requiere ser representante legal de la empresa)' })
   @ApiResponse({ status: 200, description: 'Proyecto eliminado' })
   @ApiResponse({ status: 404, description: 'Proyecto no encontrado' })
+  @ApiResponse({ status: 403, description: 'No tienes permisos para eliminar este proyecto' })
   @ApiResponse({ status: 400, description: 'Proyecto tiene ventas' })
   remove(@Param('id') id: string, @CurrentUser() user: any) {
     return this.proyectosService.remove(id, user.id);

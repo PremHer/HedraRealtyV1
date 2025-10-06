@@ -17,11 +17,11 @@ export function LoginPage() {
 
     try {
       await login({ email, password });
-      toast.success('¡Bienvenido!');
+      toast.success('Bienvenido!');
       navigate('/dashboard');
     } catch (error: any) {
       console.error('Login error:', error);
-      toast.error(error.response?.data?.message || 'Error al iniciar sesión');
+      toast.error(error.response?.data?.message || 'Error al iniciar sesion');
     } finally {
       setIsLoading(false);
     }
@@ -30,7 +30,7 @@ export function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-600 to-primary-800 px-4">
       <div className="max-w-md w-full">
-        {/* Logo y título */}
+        {/* Logo y titulo */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white mb-4">
             <LogIn className="w-8 h-8 text-primary-600" />
@@ -41,12 +41,12 @@ export function LoginPage() {
 
         {/* Formulario */}
         <div className="bg-white rounded-lg shadow-xl p-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Iniciar Sesión</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">Iniciar Sesion</h2>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                Correo Electrónico
+                Correo Electronico
               </label>
               <input
                 id="email"
@@ -61,7 +61,7 @@ export function LoginPage() {
 
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-                Contraseña
+                Contrasena
               </label>
               <input
                 id="password"
@@ -70,7 +70,7 @@ export function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition"
-                placeholder="••••••••"
+                placeholder="********"
               />
             </div>
 
@@ -79,15 +79,15 @@ export function LoginPage() {
               disabled={isLoading}
               className="w-full bg-primary-600 text-white py-3 rounded-lg font-medium hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isLoading ? 'Iniciando sesión...' : 'Iniciar Sesión'}
+              {isLoading ? 'Iniciando sesion...' : 'Iniciar Sesion'}
             </button>
           </form>
 
           <div className="mt-6 text-center">
             <p className="text-sm text-gray-600">
-              ¿No tienes cuenta?{' '}
+              No tienes cuenta?{' '}
               <Link to="/register" className="text-primary-600 hover:text-primary-700 font-medium">
-                Regístrate aquí
+                Registrate aqui
               </Link>
             </p>
           </div>

@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsEnum, IsOptional, IsNotEmpty, IsNumber, Min, Max } from 'class-validator';
+import { IsString, IsEnum, IsOptional, IsNotEmpty, IsNumber, Min, IsDateString } from 'class-validator';
 import { ProjectType, ProjectStatus } from '@prisma/client';
 
 export class CreateProyectoDto {
@@ -13,7 +13,7 @@ export class CreateProyectoDto {
   @IsNotEmpty({ message: 'El nombre es requerido' })
   nombre: string;
 
-  @ApiProperty({ example: 'Proyecto de lotización en zona norte', required: false })
+  @ApiProperty({ example: 'Proyecto de lotizacion en zona norte', required: false })
   @IsString()
   @IsOptional()
   descripcion?: string;
@@ -32,22 +32,40 @@ export class CreateProyectoDto {
   @IsOptional()
   direccion?: string;
 
-  @ApiProperty({ example: '{"type":"Point","coordinates":[-77.0428,-11.8765]}', required: false })
+  @ApiProperty({ example: 'Lima', required: false })
   @IsString()
   @IsOptional()
-  ubicacion?: string;
+  ciudad?: string;
 
-  @ApiProperty({ example: 0, description: 'Porcentaje de avance en documentación (0-100)', required: false })
+  @ApiProperty({ example: 'Lima', required: false })
+  @IsString()
+  @IsOptional()
+  provincia?: string;
+
+  @ApiProperty({ example: 'Lima', required: false })
+  @IsString()
+  @IsOptional()
+  departamento?: string;
+
+  @ApiProperty({ example: '15001', required: false })
+  @IsString()
+  @IsOptional()
+  codigoPostal?: string;
+
+  @ApiProperty({ example: 5000.50, required: false })
   @IsNumber()
   @Min(0)
-  @Max(100)
   @IsOptional()
-  avanceDocumentacion?: number;
+  areaTotal?: number;
 
-  @ApiProperty({ example: 0, description: 'Porcentaje de avance en ejecución (0-100)', required: false })
-  @IsNumber()
-  @Min(0)
-  @Max(100)
+  @ApiProperty({ example: '2024-01-15', required: false })
+  @IsDateString()
   @IsOptional()
-  avanceEjecucion?: number;
+  fechaInicio?: string;
+
+  @ApiProperty({ example: '2024-12-31', required: false })
+  @IsDateString()
+  @IsOptional()
+  fechaFinalizacion?: string;
 }
+

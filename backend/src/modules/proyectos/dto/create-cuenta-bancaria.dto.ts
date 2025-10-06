@@ -10,7 +10,7 @@ export class CreateCuentaBancariaDto {
 
   @ApiProperty({ example: '191-2345678-0-99' })
   @IsString()
-  @IsNotEmpty({ message: 'El número de cuenta es requerido' })
+  @IsNotEmpty({ message: 'El numero de cuenta es requerido' })
   numeroCuenta: string;
 
   @ApiProperty({ example: '00219100234567809912', required: false })
@@ -27,3 +27,4 @@ export class CreateCuentaBancariaDto {
   @IsNotEmpty({ message: 'El titular es requerido' })
   titular: string;
 }
+

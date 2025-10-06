@@ -15,7 +15,7 @@ export class EmpresasService {
     });
 
     if (existingRuc) {
-      throw new ConflictException('El RUC ya está registrado');
+      throw new ConflictException('El RUC ya esta registrado');
     }
 
     // Verificar que el representante legal existe
@@ -109,7 +109,7 @@ export class EmpresasService {
     // Verificar que la empresa existe
     await this.findOne(id);
 
-    // Si se está actualizando el RUC, verificar que no exista
+    // Si se esta actualizando el RUC, verificar que no exista
     if (updateEmpresaDto.ruc) {
       const existingRuc = await this.prisma.empresa.findFirst({
         where: {
@@ -119,11 +119,11 @@ export class EmpresasService {
       });
 
       if (existingRuc) {
-        throw new ConflictException('El RUC ya está registrado');
+        throw new ConflictException('El RUC ya esta registrado');
       }
     }
 
-    // Si se está actualizando el representante legal, verificar que existe
+    // Si se esta actualizando el representante legal, verificar que existe
     if (updateEmpresaDto.representanteLegalId) {
       const representante = await this.prisma.user.findUnique({
         where: { id: updateEmpresaDto.representanteLegalId },
@@ -177,7 +177,7 @@ export class EmpresasService {
     // Verificar que la empresa existe
     await this.findOne(empresaId);
 
-    // Verificar que el DNI no esté duplicado en la misma empresa
+    // Verificar que el DNI no este duplicado en la misma empresa
     const existingSocio = await this.prisma.socio.findFirst({
       where: {
         empresaId,
@@ -186,7 +186,7 @@ export class EmpresasService {
     });
 
     if (existingSocio) {
-      throw new ConflictException('El DNI ya está registrado en esta empresa');
+      throw new ConflictException('El DNI ya esta registrado en esta empresa');
     }
 
     // Verificar que el total de porcentajes no supere 100%

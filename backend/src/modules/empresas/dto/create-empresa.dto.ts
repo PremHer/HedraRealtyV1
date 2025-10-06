@@ -4,7 +4,7 @@ import { IsString, IsEmail, IsOptional, IsNotEmpty } from 'class-validator';
 export class CreateEmpresaDto {
   @ApiProperty({ example: 'Inmobiliaria Hedra SAC' })
   @IsString()
-  @IsNotEmpty({ message: 'La razón social es requerida' })
+  @IsNotEmpty({ message: 'La razon social es requerida' })
   razonSocial: string;
 
   @ApiProperty({ example: '20123456789' })
@@ -23,7 +23,7 @@ export class CreateEmpresaDto {
   telefono?: string;
 
   @ApiProperty({ example: 'contacto@hedra.com', required: false })
-  @IsEmail({}, { message: 'Email inválido' })
+  @IsEmail({}, { message: 'Email invalido' })
   @IsOptional()
   email?: string;
 
