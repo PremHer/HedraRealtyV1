@@ -1,0 +1,639 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [postgis]
+}
+
+// ============================================
+// ENUMS
+// ============================================
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  GERENTE
+  VENDEDOR
+  PROMOTOR
+  CAJERO
+  CONTADOR
+  VISOR
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum Currency {
+  PEN // Soles
+  USD // Dólares
+}
+
+enum ProjectType {
+  LOTIZACION
+  CEMENTERIO
+  EDIFICIO
+  OTRO
+}
+
+enum ProjectStatus {
+  PLANIFICACION
+  EN_EJECUCION
+  FINALIZADO
+  SUSPENDIDO
+}
+
+enum UnitStatus {
+  DISPONIBLE
+  RESERVADO
+  VENDIDO
+  REVERTIDO
+}
+
+enum SaleType {
+  CONTADO
+  FINANCIADO
+}
+
+enum PaymentFrequency {
+  MENSUAL
+  BIMESTRAL
+  TRIMESTRAL
+  SEMESTRAL
+  ANUAL
+  PERSONALIZADO
+}
+
+enum PaymentStatus {
+  PENDIENTE
+  PAGADO
+  VENCIDO
+  PARCIAL
+}
+
+enum InterestType {
+  SIMPLE
+  COMPUESTO
+}
+
+enum TransactionType {
+  INGRESO
+  EGRESO
+  TRANSFERENCIA
+  PRESTAMO
+}
+
+enum PromotorType {
+  INDEPENDIENTE
+  PLANILLA
+}
+
+// ============================================
+// USERS & AUTH
+// ============================================
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  password  String
+  firstName String
+  lastName  String
+  phone     String?
+  dni       String?    @unique
+  role      UserRole   @default(VENDEDOR)
+  status    UserStatus @default(ACTIVE)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  empresasRepresentadas Empresa[]     @relation("RepresentanteLegal")
+  promotor              Promotor?
+  auditLogs             AuditLog[]
+  notifications         Notification[]
+
+  @@map("users")
+}
+
+// ============================================
+// EMPRESAS Y PROYECTOS
+// ============================================
+
+model Empresa {
+  id                   String  @id @default(cuid())
+  razonSocial          String
+  ruc                  String  @unique
+  direccion            String?
+  telefono             String?
+  email                String?
+  representanteLegalId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  representanteLegal User       @relation("RepresentanteLegal", fields: [representanteLegalId], references: [id])
+  socios             Socio[]
+  proyectos          Proyecto[]
+
+  @@map("empresas")
+}
+
+model Socio {
+  id        String @id @default(cuid())
+  empresaId String
+  nombre    String
+  apellido  String
+  dni       String
+  porcentaje Float // Porcentaje de participación
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  empresa Empresa @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+
+  @@map("socios")
+}
+
+model Proyecto {
+  id          String        @id @default(cuid())
+  empresaId   String
+  nombre      String
+  descripcion String?
+  tipo        ProjectType   @default(LOTIZACION)
+  status      ProjectStatus @default(PLANIFICACION)
+  direccion   String?
+  ubicacion   String? // Coordenadas GeoJSON para PostGIS
+
+  // Avance de obras
+  avanceDocumentacion Float @default(0) // 0-100%
+  avanceEjecucion     Float @default(0) // 0-100%
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  empresa             Empresa              @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  servicios           ServicioProyecto[]
+  cuentasBancarias    CuentaBancaria[]
+  activosAsignados    ActivoAsignado[]
+  capitalHumano       CapitalHumano[]
+  manzanas            Manzana[]
+  ventas              Venta[]
+  flujoCaja           FlujoCaja[]
+  cajaChica           CajaChica[]
+  prestamosOrigen     Prestamo[]           @relation("ProyectoOrigen")
+  prestamosDestino    Prestamo[]           @relation("ProyectoDestino")
+
+  @@map("proyectos")
+}
+
+model ServicioProyecto {
+  id          String  @id @default(cuid())
+  proyectoId  String
+  nombre      String
+  descripcion String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  proyecto Proyecto @relation(fields: [proyectoId], references: [id], onDelete: Cascade)
+
+  @@map("servicios_proyecto")
+}
+
+model CuentaBancaria {
+  id             String   @id @default(cuid())
+  proyectoId     String
+  banco          String
+  numeroCuenta   String
+  cci            String?
+  moneda         Currency @default(PEN)
+  titular        String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  proyecto Proyecto @relation(fields: [proyectoId], references: [id], onDelete: Cascade)
+
+  @@map("cuentas_bancarias")
+}
+
+model ActivoAsignado {
+  id          String  @id @default(cuid())
+  proyectoId  String
+  nombre      String
+  descripcion String?
+  valor       Float?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  proyecto Proyecto @relation(fields: [proyectoId], references: [id], onDelete: Cascade)
+
+  @@map("activos_asignados")
+}
+
+model CapitalHumano {
+  id         String  @id @default(cuid())
+  proyectoId String
+  nombre     String
+  apellido   String
+  puesto     String
+  salario    Float?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  proyecto Proyecto @relation(fields: [proyectoId], references: [id], onDelete: Cascade)
+
+  @@map("capital_humano")
+}
+
+// ============================================
+// INVENTARIO - MANZANAS Y LOTES
+// ============================================
+
+model Manzana {
+  id         String @id @default(cuid())
+  proyectoId String
+  codigo     String
+  nombre     String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  proyecto Proyecto @relation(fields: [proyectoId], references: [id], onDelete: Cascade)
+  lotes    Lote[]
+
+  @@unique([proyectoId, codigo])
+  @@map("manzanas")
+}
+
+model Lote {
+  id         String     @id @default(cuid())
+  manzanaId  String
+  numero     String
+  area       Float // m2
+  precio     Float
+  status     UnitStatus @default(DISPONIBLE)
+  ubicacion  String? // Coordenadas GeoJSON para PostGIS
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  manzana Manzana @relation(fields: [manzanaId], references: [id], onDelete: Cascade)
+  ventas  Venta[]
+
+  @@unique([manzanaId, numero])
+  @@map("lotes")
+}
+
+// ============================================
+// CRM - CLIENTES
+// ============================================
+
+model Cliente {
+  id               String  @id @default(cuid())
+  nombres          String
+  apellidos        String
+  tipoDocumento    String  @default("DNI")
+  numeroDocumento  String  @unique
+  email            String?
+  telefono         String?
+  direccion        String?
+  canalCaptacion   String? // Cómo llegó el cliente
+  esProspecto      Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  ventas Venta[]
+
+  @@map("clientes")
+}
+
+// ============================================
+// VENTAS
+// ============================================
+
+model Venta {
+  id         String   @id @default(cuid())
+  proyectoId String
+  loteId     String
+  clienteId  String
+  tipo       SaleType @default(FINANCIADO)
+
+  precioVenta Float
+  moneda      Currency @default(PEN)
+
+  // Financiamiento
+  inicial          Float? // Monto inicial
+  saldo            Float? // Saldo a financiar
+  conInteres       Boolean           @default(false)
+  tasaInteres      Float? // Porcentaje
+  tipoInteres      InterestType?
+  frecuenciaPago   PaymentFrequency?
+  numeroCuotas     Int?
+
+  // Mora
+  tasaInteresMora Float? // Porcentaje de interés por mora
+
+  fechaVenta     DateTime @default(now())
+  fechaContrato  DateTime?
+  numeroContrato String?
+
+  activo Boolean @default(true) // false si fue revertida
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  proyecto    Proyecto           @relation(fields: [proyectoId], references: [id])
+  lote        Lote               @relation(fields: [loteId], references: [id])
+  cliente     Cliente            @relation(fields: [clienteId], references: [id])
+  cuotas      Cuota[]
+  pagos       Pago[]
+  comisiones  Comision[]
+  transferencias TransferenciaTitularidad[]
+  bauchers    Baucher[]
+
+  @@map("ventas")
+}
+
+model Cuota {
+  id          String        @id @default(cuid())
+  ventaId     String
+  numeroCuota Int
+  monto       Float
+  fechaVencimiento DateTime
+  status      PaymentStatus @default(PENDIENTE)
+
+  montoPagado Float @default(0)
+  interesMora Float @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  venta Venta  @relation(fields: [ventaId], references: [id], onDelete: Cascade)
+  pagos Pago[]
+
+  @@unique([ventaId, numeroCuota])
+  @@map("cuotas")
+}
+
+model Pago {
+  id              String   @id @default(cuid())
+  ventaId         String
+  cuotaId         String?
+  monto           Float
+  fechaPago       DateTime @default(now())
+  metodoPago      String? // Efectivo, transferencia, etc.
+  referencia      String?
+  registradoPor   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  venta    Venta     @relation(fields: [ventaId], references: [id])
+  cuota    Cuota?    @relation(fields: [cuotaId], references: [id])
+  bauchers Baucher[]
+
+  @@map("pagos")
+}
+
+model Baucher {
+  id        String  @id @default(cuid())
+  ventaId   String?
+  pagoId    String?
+  flujoCajaId String?
+  cajaChicaId String?
+  url       String // URL del archivo
+  tipo      String // inicial, cuota, ingreso, egreso
+
+  createdAt DateTime @default(now())
+
+  // Relations
+  venta     Venta?     @relation(fields: [ventaId], references: [id])
+  pago      Pago?      @relation(fields: [pagoId], references: [id])
+  flujoCaja FlujoCaja? @relation(fields: [flujoCajaId], references: [id])
+  cajaChica CajaChica? @relation(fields: [cajaChicaId], references: [id])
+
+  @@map("bauchers")
+}
+
+model TransferenciaTitularidad {
+  id              String   @id @default(cuid())
+  ventaId         String
+  clienteAnterior String
+  clienteNuevo    String
+  motivo          String?
+  fechaTransferencia DateTime @default(now())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  venta Venta @relation(fields: [ventaId], references: [id])
+
+  @@map("transferencias_titularidad")
+}
+
+// ============================================
+// PROMOTORES Y COMISIONES
+// ============================================
+
+model Promotor {
+  id             String        @id @default(cuid())
+  userId         String        @unique
+  tipo           PromotorType  @default(INDEPENDIENTE)
+  sueldoBasico   Float?        @default(0)
+  porcentajeComision Float      @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comisiones Comision[]
+
+  @@map("promotores")
+}
+
+model Comision {
+  id          String  @id @default(cuid())
+  ventaId     String
+  promotorId  String
+  monto       Float
+  pagado      Boolean @default(false)
+  fechaPago   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  venta    Venta    @relation(fields: [ventaId], references: [id])
+  promotor Promotor @relation(fields: [promotorId], references: [id])
+
+  @@map("comisiones")
+}
+
+// ============================================
+// FLUJO DE CAJA
+// ============================================
+
+model PlanCuenta {
+  id          String  @id @default(cuid())
+  codigo      String  @unique // ej: 4.1.1
+  nombre      String
+  descripcion String?
+  nivel       Int // 1, 2, 3
+  padreId     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  padre      PlanCuenta?  @relation("SubCuentas", fields: [padreId], references: [id])
+  subcuentas PlanCuenta[] @relation("SubCuentas")
+  flujoCaja  FlujoCaja[]
+
+  @@map("plan_cuentas")
+}
+
+model FlujoCaja {
+  id            String          @id @default(cuid())
+  proyectoId    String
+  planCuentaId  String
+  tipo          TransactionType
+  monto         Float
+  moneda        Currency        @default(PEN)
+  descripcion   String
+  fecha         DateTime        @default(now())
+  automatico    Boolean         @default(false) // true si fue generado por el sistema
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  proyecto   Proyecto    @relation(fields: [proyectoId], references: [id])
+  planCuenta PlanCuenta  @relation(fields: [planCuentaId], references: [id])
+  bauchers   Baucher[]
+
+  @@map("flujo_caja")
+}
+
+model CajaChica {
+  id            String  @id @default(cuid())
+  proyectoId    String
+  responsableId String
+  montoInicial  Float
+  saldoActual   Float
+  descripcion   String?
+  activo        Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  proyecto Proyecto  @relation(fields: [proyectoId], references: [id])
+  gastos   GastoCajaChica[]
+  bauchers Baucher[]
+
+  @@map("caja_chica")
+}
+
+model GastoCajaChica {
+  id          String   @id @default(cuid())
+  cajaChicaId String
+  monto       Float
+  descripcion String
+  fecha       DateTime @default(now())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  cajaChica CajaChica @relation(fields: [cajaChicaId], references: [id], onDelete: Cascade)
+
+  @@map("gastos_caja_chica")
+}
+
+model Prestamo {
+  id                String   @id @default(cuid())
+  proyectoOrigenId  String
+  proyectoDestinoId String
+  monto             Float
+  moneda            Currency @default(PEN)
+  descripcion       String?
+  fechaPrestamo     DateTime @default(now())
+  fechaDevolucion   DateTime?
+  devuelto          Boolean  @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  proyectoOrigen  Proyecto @relation("ProyectoOrigen", fields: [proyectoOrigenId], references: [id])
+  proyectoDestino Proyecto @relation("ProyectoDestino", fields: [proyectoDestinoId], references: [id])
+
+  @@map("prestamos")
+}
+
+// ============================================
+// NOTIFICACIONES Y AUDITORÍA
+// ============================================
+
+model Notification {
+  id      String  @id @default(cuid())
+  userId  String
+  title   String
+  message String
+  read    Boolean @default(false)
+  link    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}
+
+model AuditLog {
+  id         String @id @default(cuid())
+  userId     String
+  action     String // CREATE, UPDATE, DELETE
+  entity     String // Nombre de la entidad
+  entityId   String
+  changes    String? // JSON con los cambios
+  ipAddress  String?
+  userAgent  String?
+
+  createdAt DateTime @default(now())
+
+  // Relations
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("audit_logs")
+}
