@@ -1,21 +1,24 @@
-export enum ProjectType {
-  LOTIZACION = 'LOTIZACION',
-  CEMENTERIO = 'CEMENTERIO',
-  EDIFICIO = 'EDIFICIO',
-  OTRO = 'OTRO',
-}
+export const ProjectType = {
+  LOTIZACION: 'LOTIZACION',
+  CEMENTERIO: 'CEMENTERIO',
+  EDIFICIO: 'EDIFICIO',
+  OTRO: 'OTRO',
+} as const;
+export type ProjectType = typeof ProjectType[keyof typeof ProjectType];
 
-export enum ProjectStatus {
-  PLANIFICACION = 'PLANIFICACION',
-  EN_EJECUCION = 'EN_EJECUCION',
-  FINALIZADO = 'FINALIZADO',
-  SUSPENDIDO = 'SUSPENDIDO',
-}
+export const ProjectStatus = {
+  PLANIFICACION: 'PLANIFICACION',
+  EN_EJECUCION: 'EN_EJECUCION',
+  FINALIZADO: 'FINALIZADO',
+  SUSPENDIDO: 'SUSPENDIDO',
+} as const;
+export type ProjectStatus = typeof ProjectStatus[keyof typeof ProjectStatus];
 
-export enum Currency {
-  PEN = 'PEN',
-  USD = 'USD',
-}
+export const Currency = {
+  PEN: 'PEN',
+  USD: 'USD',
+} as const;
+export type Currency = typeof Currency[keyof typeof Currency];
 
 export interface Proyecto {
   id: string;

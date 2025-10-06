@@ -307,10 +307,11 @@ model Lote {
   id         String     @id @default(cuid())
   manzanaId  String
   numero     String
-  area       Float // m2
+  area       Float // m2 - calculado automáticamente desde dimensiones
   precio     Float
   status     UnitStatus @default(DISPONIBLE)
   ubicacion  String? // Coordenadas GeoJSON para PostGIS
+  coordenadas String? // Coordenadas en formato texto
 
   // Dimensiones en metros
   dimensionFrente    Float?
@@ -355,7 +356,8 @@ model Cliente {
   updatedAt DateTime @updatedAt
 
   // Relations
-  ventas Venta[]
+  ventas              Venta[]
+  ventasAdicionales   VentaCliente[] // Ventas donde aparece como cliente adicional
 
   @@map("clientes")
 }
@@ -368,11 +370,14 @@ model Venta {
   id         String   @id @default(cuid())
   proyectoId String
   loteId     String
-  clienteId  String
+  clienteId  String // Cliente principal
   tipo       SaleType @default(FINANCIADO)
 
-  precioVenta Float
-  moneda      Currency @default(PEN)
+  // Precios
+  precioLote       Float // Precio original del lote
+  descuento        Float  @default(0) // Descuento aplicado
+  precioVenta      Float // Precio final de venta (precioLote - descuento)
+  moneda           Currency @default(PEN)
 
   // Financiamiento
   inicial          Float? // Monto inicial
@@ -382,9 +387,13 @@ model Venta {
   tipoInteres      InterestType?
   frecuenciaPago   PaymentFrequency?
   numeroCuotas     Int?
+  cuotasFijas      Boolean           @default(true) // true = cuotas iguales, false = personalizadas
 
   // Mora
   tasaInteresMora Float? // Porcentaje de interés por mora
+
+  // Documentos
+  observaciones    String? @db.Text
 
   fechaVenta     DateTime @default(now())
   fechaContrato  DateTime?
@@ -396,16 +405,34 @@ model Venta {
   updatedAt DateTime @updatedAt
 
   // Relations
-  proyecto    Proyecto           @relation(fields: [proyectoId], references: [id])
-  lote        Lote               @relation(fields: [loteId], references: [id])
-  cliente     Cliente            @relation(fields: [clienteId], references: [id])
-  cuotas      Cuota[]
-  pagos       Pago[]
-  comisiones  Comision[]
-  transferencias TransferenciaTitularidad[]
-  bauchers    Baucher[]
+  proyecto        Proyecto                 @relation(fields: [proyectoId], references: [id])
+  lote            Lote                     @relation(fields: [loteId], references: [id])
+  cliente         Cliente                  @relation(fields: [clienteId], references: [id])
+  clientesAdicionales VentaCliente[]       // Clientes adicionales
+  cuotas          Cuota[]
+  pagos           Pago[]
+  comisiones      Comision[]
+  transferencias  TransferenciaTitularidad[]
+  bauchers        Baucher[]
 
   @@map("ventas")
+}
+
+// Tabla intermedia para múltiples clientes en una venta
+model VentaCliente {
+  id         String  @id @default(cuid())
+  ventaId    String
+  clienteId  String
+  esPrincipal Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  // Relations
+  venta   Venta   @relation(fields: [ventaId], references: [id], onDelete: Cascade)
+  cliente Cliente @relation(fields: [clienteId], references: [id])
+
+  @@unique([ventaId, clienteId])
+  @@map("venta_clientes")
 }
 
 model Cuota {

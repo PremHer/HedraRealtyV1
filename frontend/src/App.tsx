@@ -9,6 +9,7 @@ import { ProyectoDetailPage } from './pages/proyectos/ProyectoDetailPage';
 import { UsersPage } from './pages/users/UsersPage';
 import { ClientesPage } from './pages/clientes/ClientesPage';
 import { LotesPage } from './pages/lotes/LotesPage';
+import { VentasPage } from './pages/ventas/VentasPage';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 import { MainLayout } from './components/layout/MainLayout';
 
@@ -33,6 +34,7 @@ function App() {
             <Route path="/usuarios" element={<UsersPage />} />
             <Route path="/clientes" element={<ClientesPage />} />
             <Route path="/lotes" element={<LotesPage />} />
+            <Route path="/ventas" element={<VentasPage />} />
           </Route>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />

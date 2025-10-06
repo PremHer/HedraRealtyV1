@@ -15,8 +15,8 @@ export function LoteFormModal({ lote, manzanaId, onClose, onSuccess }: LoteFormM
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     manzanaId: lote?.manzanaId || manzanaId || '',
-    area: lote?.area?.toString() || '',
     precio: lote?.precio?.toString() || '',
+    coordenadas: lote?.coordenadas || '',
     // Dimensiones
     dimensionFrente: lote?.dimensionFrente?.toString() || '',
     dimensionFondo: lote?.dimensionFondo?.toString() || '',
@@ -29,6 +29,27 @@ export function LoteFormModal({ lote, manzanaId, onClose, onSuccess }: LoteFormM
     linderoDerecha: lote?.linderoDerecha || '',
   });
 
+  // Calcular área automáticamente
+  const calcularArea = (): number | null => {
+    const frente = parseFloat(formData.dimensionFrente);
+    const fondo = parseFloat(formData.dimensionFondo);
+    const izquierda = parseFloat(formData.dimensionIzquierda);
+    const derecha = parseFloat(formData.dimensionDerecha);
+
+    if (!frente || !fondo || !izquierda || !derecha) {
+      return null;
+    }
+
+    // Fórmula de Bretschneider (aproximación para cuadrilátero irregular)
+    // Área = (promedio de lados paralelos) * (promedio de lados perpendiculares)
+    const promedioHorizontal = (frente + fondo) / 2;
+    const promedioVertical = (izquierda + derecha) / 2;
+
+    return promedioHorizontal * promedioVertical;
+  };
+
+  const areaCalculada = calcularArea();
+
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
@@ -38,20 +59,30 @@ export function LoteFormModal({ lote, manzanaId, onClose, onSuccess }: LoteFormM
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Validar que se hayan ingresado las 4 dimensiones
+    if (!formData.dimensionFrente || !formData.dimensionFondo ||
+        !formData.dimensionIzquierda || !formData.dimensionDerecha) {
+      toast.error('Debe ingresar las 4 dimensiones del lote');
+      return;
+    }
+
     setIsLoading(true);
 
     try {
       const payload: any = {
         manzanaId: formData.manzanaId,
-        area: Number(formData.area),
         precio: Number(formData.precio),
       };
 
-      // Dimensiones - solo incluir si tienen valor
-      if (formData.dimensionFrente) payload.dimensionFrente = Number(formData.dimensionFrente);
-      if (formData.dimensionFondo) payload.dimensionFondo = Number(formData.dimensionFondo);
-      if (formData.dimensionIzquierda) payload.dimensionIzquierda = Number(formData.dimensionIzquierda);
-      if (formData.dimensionDerecha) payload.dimensionDerecha = Number(formData.dimensionDerecha);
+      // Coordenadas
+      if (formData.coordenadas) payload.coordenadas = formData.coordenadas;
+
+      // Dimensiones - todas son requeridas
+      payload.dimensionFrente = Number(formData.dimensionFrente);
+      payload.dimensionFondo = Number(formData.dimensionFondo);
+      payload.dimensionIzquierda = Number(formData.dimensionIzquierda);
+      payload.dimensionDerecha = Number(formData.dimensionDerecha);
 
       // Linderos - solo incluir si tienen valor
       if (formData.linderoFrente) payload.linderoFrente = formData.linderoFrente;
@@ -97,23 +128,6 @@ export function LoteFormModal({ lote, manzanaId, onClose, onSuccess }: LoteFormM
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Área (m²) <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="number"
-                  name="area"
-                  value={formData.area}
-                  onChange={handleChange}
-                  required
-                  step="0.01"
-                  min="0"
-                  placeholder="120.50"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
                   Precio (S/) <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -128,22 +142,39 @@ export function LoteFormModal({ lote, manzanaId, onClose, onSuccess }: LoteFormM
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
                 />
               </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Coordenadas
+                </label>
+                <input
+                  type="text"
+                  name="coordenadas"
+                  value={formData.coordenadas}
+                  onChange={handleChange}
+                  placeholder="12°02'42.4&quot;S 77°02'34.1&quot;W"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                />
+              </div>
             </div>
           </div>
 
           {/* Dimensiones */}
           <div>
-            <h3 className="text-lg font-medium text-gray-900 mb-4">Dimensiones (metros)</h3>
+            <h3 className="text-lg font-medium text-gray-900 mb-4">
+              Dimensiones (metros) <span className="text-red-500">*</span>
+            </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Frente
+                  Frente <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="number"
                   name="dimensionFrente"
                   value={formData.dimensionFrente}
                   onChange={handleChange}
+                  required
                   step="0.01"
                   min="0"
                   placeholder="10.50"
@@ -153,13 +184,14 @@ export function LoteFormModal({ lote, manzanaId, onClose, onSuccess }: LoteFormM
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Fondo
+                  Fondo <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="number"
                   name="dimensionFondo"
                   value={formData.dimensionFondo}
                   onChange={handleChange}
+                  required
                   step="0.01"
                   min="0"
                   placeholder="20.00"
@@ -169,13 +201,14 @@ export function LoteFormModal({ lote, manzanaId, onClose, onSuccess }: LoteFormM
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Izquierda
+                  Izquierda <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="number"
                   name="dimensionIzquierda"
                   value={formData.dimensionIzquierda}
                   onChange={handleChange}
+                  required
                   step="0.01"
                   min="0"
                   placeholder="15.50"
@@ -185,13 +218,14 @@ export function LoteFormModal({ lote, manzanaId, onClose, onSuccess }: LoteFormM
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Derecha
+                  Derecha <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="number"
                   name="dimensionDerecha"
                   value={formData.dimensionDerecha}
                   onChange={handleChange}
+                  required
                   step="0.01"
                   min="0"
                   placeholder="15.50"
@@ -199,6 +233,21 @@ export function LoteFormModal({ lote, manzanaId, onClose, onSuccess }: LoteFormM
                 />
               </div>
             </div>
+
+            {/* Área Calculada */}
+            {areaCalculada && (
+              <div className="mt-4 bg-green-50 border border-green-200 rounded-lg p-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-medium text-green-900">Área calculada:</span>
+                  <span className="text-lg font-bold text-green-700">
+                    {areaCalculada.toFixed(2)} m²
+                  </span>
+                </div>
+                <p className="text-xs text-green-600 mt-1">
+                  Calculada automáticamente a partir de las dimensiones ingresadas
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Linderos */}
@@ -268,7 +317,7 @@ export function LoteFormModal({ lote, manzanaId, onClose, onSuccess }: LoteFormM
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
               <p className="text-sm text-blue-700">
                 <strong>Nota:</strong> El número de lote se generará automáticamente de forma secuencial.
-                El estado del lote será "Disponible" por defecto.
+                El estado del lote será "Disponible" por defecto. El área se calculará automáticamente desde las dimensiones.
               </p>
             </div>
           )}

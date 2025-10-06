@@ -11,6 +11,30 @@ import { UpdateLoteDto } from './dto/update-lote.dto';
 export class LotesService {
   constructor(private prisma: PrismaService) {}
 
+  /**
+   * Calcula el área de un lote usando la fórmula de Herón para cuadriláteros irregulares
+   * basándose en las dimensiones de los 4 lados
+   */
+  private calcularArea(
+    frente?: number,
+    fondo?: number,
+    izquierda?: number,
+    derecha?: number,
+  ): number | null {
+    // Si no se proporcionan todas las dimensiones, no se puede calcular
+    if (!frente || !fondo || !izquierda || !derecha) {
+      return null;
+    }
+
+    // Para un cuadrilátero, usamos la fórmula de Bretschneider
+    // Aproximación: asumimos que es aproximadamente rectangular
+    // Área = (promedio de lados paralelos) * (promedio de lados perpendiculares)
+    const promedioHorizontal = (frente + fondo) / 2;
+    const promedioVertical = (izquierda + derecha) / 2;
+
+    return promedioHorizontal * promedioVertical;
+  }
+
   async create(createLoteDto: CreateLoteDto) {
     // Verificar que la manzana existe
     const manzana = await this.prisma.manzana.findUnique({
@@ -57,10 +81,30 @@ export class LotesService {
       );
     }
 
+    // Calcular área automáticamente si se proporcionan las dimensiones
+    let area = createLoteDto.area;
+    if (!area) {
+      const areaCalculada = this.calcularArea(
+        createLoteDto.dimensionFrente,
+        createLoteDto.dimensionFondo,
+        createLoteDto.dimensionIzquierda,
+        createLoteDto.dimensionDerecha,
+      );
+
+      if (areaCalculada) {
+        area = areaCalculada;
+      } else {
+        throw new BadRequestException(
+          'Debe proporcionar el área o las 4 dimensiones para calcularla automáticamente',
+        );
+      }
+    }
+
     return this.prisma.lote.create({
       data: {
         ...createLoteDto,
         numero,
+        area,
       },
       include: {
         manzana: {

@@ -1,9 +1,10 @@
-export enum UnitStatus {
-  DISPONIBLE = 'DISPONIBLE',
-  RESERVADO = 'RESERVADO',
-  VENDIDO = 'VENDIDO',
-  REVERTIDO = 'REVERTIDO',
-}
+export const UnitStatus = {
+  DISPONIBLE: 'DISPONIBLE',
+  RESERVADO: 'RESERVADO',
+  VENDIDO: 'VENDIDO',
+  REVERTIDO: 'REVERTIDO',
+} as const;
+export type UnitStatus = typeof UnitStatus[keyof typeof UnitStatus];
 
 export interface Manzana {
   id: string;
@@ -26,6 +27,7 @@ export interface Lote {
   precio: number;
   status: UnitStatus;
   ubicacion?: string;
+  coordenadas?: string;
   dimensionFrente?: number;
   dimensionFondo?: number;
   dimensionIzquierda?: number;
@@ -45,10 +47,11 @@ export interface Lote {
 export interface CreateLoteRequest {
   manzanaId: string;
   numero?: string;
-  area: number;
+  area?: number;
   precio: number;
   status?: UnitStatus;
   ubicacion?: string;
+  coordenadas?: string;
   dimensionFrente?: number;
   dimensionFondo?: number;
   dimensionIzquierda?: number;
@@ -66,6 +69,7 @@ export interface UpdateLoteRequest {
   precio?: number;
   status?: UnitStatus;
   ubicacion?: string;
+  coordenadas?: string;
   dimensionFrente?: number;
   dimensionFondo?: number;
   dimensionIzquierda?: number;

@@ -2,36 +2,35 @@ import type { Proyecto } from './proyecto';
 import type { Lote } from './lote';
 import type { Cliente } from './cliente';
 
-export enum SaleType {
-  CONTADO = 'CONTADO',
-  FINANCIADO = 'FINANCIADO',
-}
+export const SaleType = {
+  CONTADO: 'CONTADO',
+  FINANCIADO: 'FINANCIADO',
+} as const;
+export type SaleType = typeof SaleType[keyof typeof SaleType];
 
-export enum Currency {
-  PEN = 'PEN',
-  USD = 'USD',
-}
+export const InterestType = {
+  SIMPLE: 'SIMPLE',
+  COMPUESTO: 'COMPUESTO',
+} as const;
+export type InterestType = typeof InterestType[keyof typeof InterestType];
 
-export enum InterestType {
-  SIMPLE = 'SIMPLE',
-  COMPUESTO = 'COMPUESTO',
-}
+export const PaymentFrequency = {
+  MENSUAL: 'MENSUAL',
+  BIMESTRAL: 'BIMESTRAL',
+  TRIMESTRAL: 'TRIMESTRAL',
+  SEMESTRAL: 'SEMESTRAL',
+  ANUAL: 'ANUAL',
+  PERSONALIZADO: 'PERSONALIZADO',
+} as const;
+export type PaymentFrequency = typeof PaymentFrequency[keyof typeof PaymentFrequency];
 
-export enum PaymentFrequency {
-  MENSUAL = 'MENSUAL',
-  BIMESTRAL = 'BIMESTRAL',
-  TRIMESTRAL = 'TRIMESTRAL',
-  SEMESTRAL = 'SEMESTRAL',
-  ANUAL = 'ANUAL',
-  PERSONALIZADO = 'PERSONALIZADO',
-}
-
-export enum PaymentStatus {
-  PENDIENTE = 'PENDIENTE',
-  PAGADO = 'PAGADO',
-  VENCIDO = 'VENCIDO',
-  PARCIAL = 'PARCIAL',
-}
+export const PaymentStatus = {
+  PENDIENTE: 'PENDIENTE',
+  PAGADO: 'PAGADO',
+  VENCIDO: 'VENCIDO',
+  PARCIAL: 'PARCIAL',
+} as const;
+export type PaymentStatus = typeof PaymentStatus[keyof typeof PaymentStatus];
 
 export interface Cuota {
   id: string;
@@ -66,7 +65,7 @@ export interface Venta {
   clienteId: string;
   tipo: SaleType;
   precioVenta: number;
-  moneda: Currency;
+  moneda: string;
   inicial?: number;
   saldo?: number;
   conInteres: boolean;
@@ -78,6 +77,7 @@ export interface Venta {
   fechaVenta: string;
   fechaContrato?: string;
   numeroContrato?: string;
+  observaciones?: string;
   activo: boolean;
   createdAt: string;
   updatedAt: string;
@@ -98,7 +98,7 @@ export interface CreateVentaRequest {
   clienteId: string;
   tipo: SaleType;
   precioVenta: number;
-  moneda?: Currency;
+  moneda?: string;
   inicial?: number;
   saldo?: number;
   conInteres?: boolean;
@@ -110,12 +110,13 @@ export interface CreateVentaRequest {
   fechaVenta?: string;
   fechaContrato?: string;
   numeroContrato?: string;
+  observaciones?: string;
 }
 
 export interface UpdateVentaRequest {
   tipo?: SaleType;
   precioVenta?: number;
-  moneda?: Currency;
+  moneda?: string;
   inicial?: number;
   saldo?: number;
   conInteres?: boolean;
@@ -127,4 +128,5 @@ export interface UpdateVentaRequest {
   fechaVenta?: string;
   fechaContrato?: string;
   numeroContrato?: string;
+  observaciones?: string;
 }

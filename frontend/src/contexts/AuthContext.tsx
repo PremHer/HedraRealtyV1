@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { authService } from '../services/authService';
 import type { User, LoginRequest, RegisterRequest } from '../types';
 
@@ -9,6 +9,7 @@ interface AuthContextType {
   login: (data: LoginRequest) => Promise<void>;
   register: (data: RegisterRequest) => Promise<void>;
   logout: () => void;
+  hasPermission: (resource: string, action: string) => boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -58,6 +59,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   };
 
+  const hasPermission = (resource: string, action: string) => {
+    // Simple role-based permission check
+    // ADMIN has all permissions
+    if (user?.role === 'ADMIN') return true;
+
+    // VENDEDOR can create/read/update clients and sales
+    if (user?.role === 'VENDEDOR') {
+      if (resource === 'clientes' || resource === 'ventas') {
+        return ['create', 'read', 'update'].includes(action);
+      }
+    }
+
+    return false;
+  };
+
   const value = {
     user,
     isLoading,
@@ -65,6 +81,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     login,
     register,
     logout,
+    hasPermission,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

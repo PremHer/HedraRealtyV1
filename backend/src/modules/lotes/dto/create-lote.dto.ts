@@ -12,10 +12,11 @@ export class CreateLoteDto {
   @IsOptional()
   numero?: string;
 
-  @ApiProperty({ example: 120.5, description: 'Área del lote en m2' })
+  @ApiProperty({ example: 120.5, required: false, description: 'Área del lote en m2 (calculada automáticamente desde dimensiones)' })
   @IsNumber()
+  @IsOptional()
   @Min(0)
-  area: number;
+  area?: number;
 
   @ApiProperty({ example: 50000, description: 'Precio del lote' })
   @IsNumber()
@@ -39,6 +40,15 @@ export class CreateLoteDto {
   @IsString()
   @IsOptional()
   ubicacion?: string;
+
+  @ApiProperty({
+    example: '12°02\'42.4"S 77°02\'34.1"W',
+    required: false,
+    description: 'Coordenadas en formato texto',
+  })
+  @IsString()
+  @IsOptional()
+  coordenadas?: string;
 
   // Dimensiones
   @ApiProperty({ example: 10.5, required: false, description: 'Dimensión del frente en metros' })
