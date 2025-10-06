@@ -10,6 +10,7 @@ import { UsersModule } from './modules/users/users.module';
 import { ClientesModule } from './modules/clientes/clientes.module';
 import { LotesModule } from './modules/lotes/lotes.module';
 import { ManzanasModule } from './modules/manzanas/manzanas.module';
+import { VentasModule } from './modules/ventas/ventas.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { ManzanasModule } from './modules/manzanas/manzanas.module';
     ClientesModule,
     LotesModule,
     ManzanasModule,
+    VentasModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -4,3 +4,4 @@ export * from './proyecto';
 export * from './user';
 export * from './cliente';
 export * from './lote';
+export * from './venta';
