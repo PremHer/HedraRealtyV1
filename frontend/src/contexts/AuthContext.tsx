@@ -60,19 +60,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const hasPermission = (resource: string, action: string) => {
-    // Simple role-based permission check
-    // ADMIN has all permissions
-    if (user?.role === 'ADMIN') return true;
+    if (!user) return false;
 
-    // VENDEDOR can create/read/update clients and sales
-    if (user?.role === 'VENDEDOR') {
-      if (resource === 'clientes' || resource === 'ventas') {
-        return ['create', 'read', 'update'].includes(action);
-      }
+    if (user.role === 'SUPER_ADMIN' || user.role === 'ADMIN') {
+      return true;
+    }
+
+    switch (user.role) {
+      case 'VENDEDOR':
+        if (resource === 'clientes' || resource === 'ventas') {
+          return ['create', 'read', 'update'].includes(action);
+        }
+        break;
+      default:
+        break;
     }
 
     return false;
   };
+
 
   const value = {
     user,
@@ -94,3 +100,4 @@ export function useAuth() {
   }
   return context;
 }
+

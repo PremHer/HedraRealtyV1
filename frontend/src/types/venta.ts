@@ -1,6 +1,7 @@
 import type { Proyecto } from './proyecto';
 import type { Lote } from './lote';
 import type { Cliente } from './cliente';
+import type { User } from './user';
 
 export const SaleType = {
   CONTADO: 'CONTADO',
@@ -31,6 +32,36 @@ export const PaymentStatus = {
   PARCIAL: 'PARCIAL',
 } as const;
 export type PaymentStatus = typeof PaymentStatus[keyof typeof PaymentStatus];
+
+export interface VentaCliente {
+  id: string;
+  ventaId: string;
+  clienteId: string;
+  esPrincipal: boolean;
+  cliente?: Cliente;
+}
+
+export interface Comision {
+  id: string;
+  ventaId: string;
+  promotorId: string;
+  monto: number;
+  pagado: boolean;
+  fechaPago?: string;
+  promotor?: {
+    id: string;
+    userId: string;
+    user?: User;
+  };
+}
+
+export interface Baucher {
+  id: string;
+  ventaId?: string;
+  pagoId?: string;
+  url: string;
+  tipo: string;
+}
 
 export interface Cuota {
   id: string;
@@ -64,6 +95,8 @@ export interface Venta {
   loteId: string;
   clienteId: string;
   tipo: SaleType;
+  precioLote: number;
+  descuento: number;
   precioVenta: number;
   moneda: string;
   inicial?: number;
@@ -73,6 +106,7 @@ export interface Venta {
   tipoInteres?: InterestType;
   frecuenciaPago?: PaymentFrequency;
   numeroCuotas?: number;
+  cuotasFijas?: boolean;
   tasaInteresMora?: number;
   fechaVenta: string;
   fechaContrato?: string;
@@ -84,6 +118,9 @@ export interface Venta {
   proyecto?: Proyecto;
   lote?: Lote;
   cliente?: Cliente;
+  clientesAdicionales?: VentaCliente[];
+  comisiones?: Comision[];
+  bauchers?: Baucher[];
   cuotas?: Cuota[];
   pagos?: Pago[];
   _count?: {
@@ -92,11 +129,33 @@ export interface Venta {
   };
 }
 
+export interface ClienteAdicionalInput {
+  clienteId: string;
+}
+
+export interface ComisionInput {
+  promotorId: string;
+  monto: number;
+}
+
+export interface BaucherInput {
+  url: string;
+  tipo: string;
+}
+
+export interface CuotaPersonalizadaInput {
+  numeroCuota: number;
+  monto: number;
+  fechaVencimiento: string;
+}
+
 export interface CreateVentaRequest {
   proyectoId: string;
   loteId: string;
   clienteId: string;
   tipo: SaleType;
+  precioLote: number;
+  descuento?: number;
   precioVenta: number;
   moneda?: string;
   inicial?: number;
@@ -106,27 +165,16 @@ export interface CreateVentaRequest {
   tipoInteres?: InterestType;
   frecuenciaPago?: PaymentFrequency;
   numeroCuotas?: number;
+  cuotasFijas?: boolean;
+  cuotasPersonalizadas?: CuotaPersonalizadaInput[];
   tasaInteresMora?: number;
   fechaVenta?: string;
   fechaContrato?: string;
   numeroContrato?: string;
   observaciones?: string;
+  clientesAdicionales?: ClienteAdicionalInput[];
+  comisiones?: ComisionInput[];
+  bauchers: BaucherInput[];
 }
 
-export interface UpdateVentaRequest {
-  tipo?: SaleType;
-  precioVenta?: number;
-  moneda?: string;
-  inicial?: number;
-  saldo?: number;
-  conInteres?: boolean;
-  tasaInteres?: number;
-  tipoInteres?: InterestType;
-  frecuenciaPago?: PaymentFrequency;
-  numeroCuotas?: number;
-  tasaInteresMora?: number;
-  fechaVenta?: string;
-  fechaContrato?: string;
-  numeroContrato?: string;
-  observaciones?: string;
-}
+export interface UpdateVentaRequest extends Partial<CreateVentaRequest> {}

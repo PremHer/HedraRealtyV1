@@ -46,7 +46,7 @@ export function VentasPage() {
   };
 
   const handleRevertir = async (venta: Venta) => {
-    if (!confirm(`¿Está seguro de revertir la venta del lote ${venta.lote?.manzana?.codigo}-${venta.lote?.numero}?`)) {
+    if (!confirm(`Estas seguro de revertir la venta del lote ${venta.lote?.manzana?.codigo}-${venta.lote?.numero}?`)) {
       return;
     }
 
@@ -79,7 +79,7 @@ export function VentasPage() {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Ventas</h1>
-          <p className="text-gray-600 mt-1">Gestión de ventas de lotes</p>
+          <p className="text-gray-600 mt-1">Gestion de ventas de lotes</p>
         </div>
         {hasPermission('ventas', 'create') && (
           <button
@@ -165,6 +165,12 @@ export function VentasPage() {
                     Tipo
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Precio Lote
+                  </th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Descuento
+                  </th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Precio Venta
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -200,6 +206,12 @@ export function VentasPage() {
                       >
                         {venta.tipo}
                       </span>
+                    </td>
+                    <td className="px-4 py-3 text-sm text-gray-900">
+                      {formatCurrency(venta.precioLote, venta.moneda)}
+                    </td>
+                    <td className="px-4 py-3 text-sm text-gray-900">
+                      {formatCurrency(venta.descuento || 0, venta.moneda)}
                     </td>
                     <td className="px-4 py-3 text-sm text-gray-900">
                       {formatCurrency(venta.precioVenta, venta.moneda)}
@@ -273,3 +285,7 @@ export function VentasPage() {
     </div>
   );
 }
+
+
+
+

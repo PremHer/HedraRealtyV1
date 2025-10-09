@@ -1,7 +1,24 @@
 import { api } from './api';
 import type { Venta, CreateVentaRequest, UpdateVentaRequest } from '../types/venta';
 
+export interface Promotor {
+  id: string;
+  userId: string;
+  tipo: string;
+  user: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+  };
+}
+
 export const ventaService = {
+  async getPromotores(): Promise<Promotor[]> {
+    const response = await api.get('/ventas/promotores');
+    return response.data;
+  },
+
   async getAll(proyectoId?: string, activo?: boolean): Promise<Venta[]> {
     const params: any = {};
     if (proyectoId) params.proyectoId = proyectoId;

@@ -1,6 +1,6 @@
 export const UnitStatus = {
   DISPONIBLE: 'DISPONIBLE',
-  RESERVADO: 'RESERVADO',
+  SEPARADO: 'SEPARADO',
   VENDIDO: 'VENDIDO',
   REVERTIDO: 'REVERTIDO',
 } as const;

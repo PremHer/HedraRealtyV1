@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Users as UsersIcon, Plus, Edit, Trash2, UserCheck, UserX } from 'lucide-react';
+import { Users as UsersIcon, Plus, Edit, Trash2, UserCheck, UserX, ShieldAlert } from 'lucide-react';
 import { userService } from '../../services/userService';
 import { toast } from 'sonner';
 import type { User } from '../../types';
@@ -38,27 +38,46 @@ const statusLabels: Record<UserStatus, string> = {
 };
 
 export function UsersPage() {
-  const { user: currentUser } = useAuth();
+  const { hasPermission, isLoading: authLoading } = useAuth();
   const [users, setUsers] = useState<User[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState<User | undefined>(undefined);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Solo SUPER_ADMIN y ADMIN pueden gestionar usuarios
-  const canManageUsers = currentUser?.role === UserRole.SUPER_ADMIN || currentUser?.role === UserRole.ADMIN;
+  const canReadUsers = hasPermission('users', 'read');
+  const canManageUsers = hasPermission('users', 'manage');
 
   useEffect(() => {
+    if (authLoading) {
+      return;
+    }
+
+    if (!canReadUsers) {
+      setIsLoading(false);
+      setUsers([]);
+      setErrorMessage('No tienes permisos para visualizar esta seccion.');
+      return;
+    }
+
     loadUsers();
-  }, []);
+  }, [authLoading, canReadUsers]);
 
   const loadUsers = async () => {
+    if (!canReadUsers) return;
+
     try {
       setIsLoading(true);
+      setErrorMessage(null);
       const data = await userService.getAll();
       setUsers(data);
     } catch (error: any) {
       console.error('Error loading users:', error);
-      toast.error(error.response?.data?.message || 'Error al cargar usuarios');
+      if (error.response?.status === 403) {
+        setErrorMessage('No tienes permisos para visualizar esta seccion.');
+      } else {
+        toast.error(error.response?.data?.message || 'Error al cargar usuarios');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -109,6 +128,16 @@ export function UsersPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+      </div>
+    );
+  }
+
+  if (errorMessage) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-6 text-center">
+        <ShieldAlert className="w-12 h-12 text-amber-500 mb-4" />
+        <h2 className="text-xl font-semibold text-gray-900 mb-2">Acceso restringido</h2>
+        <p className="text-gray-600 max-w-md">{errorMessage}</p>
       </div>
     );
   }
@@ -294,5 +323,14 @@ export function UsersPage() {
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
 
 

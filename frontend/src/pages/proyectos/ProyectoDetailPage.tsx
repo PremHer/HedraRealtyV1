@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Building2, MapPin, Calendar, TrendingUp, ShoppingCart } from 'lucide-react';
+import { ArrowLeft, Building2, MapPin, Calendar, TrendingUp, ShoppingCart, DollarSign } from 'lucide-react';
 import { toast } from 'sonner';
 import { proyectoService } from '../../services/proyectoService';
 import type { Proyecto } from '../../types/proyecto';
 import { UnidadesTab } from './tabs/UnidadesTab';
 import { VentasTab } from './tabs/VentasTab';
+import { ComisionesTab } from './tabs/ComisionesTab';
 
-type TabType = 'general' | 'unidades' | 'ventas' | 'documentos' | 'finanzas';
+type TabType = 'general' | 'unidades' | 'ventas' | 'comisiones' | 'documentos' | 'finanzas';
 
 export function ProyectoDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -51,6 +52,7 @@ export function ProyectoDetailPage() {
     { key: 'general' as TabType, label: 'General', icon: Building2 },
     { key: 'unidades' as TabType, label: 'Unidades', icon: MapPin },
     { key: 'ventas' as TabType, label: 'Ventas', icon: ShoppingCart },
+    { key: 'comisiones' as TabType, label: 'Comisiones', icon: DollarSign },
     { key: 'documentos' as TabType, label: 'Documentos', icon: Calendar },
     { key: 'finanzas' as TabType, label: 'Finanzas', icon: TrendingUp },
   ];
@@ -180,6 +182,8 @@ export function ProyectoDetailPage() {
         {activeTab === 'unidades' && <UnidadesTab proyectoId={proyecto.id} />}
 
         {activeTab === 'ventas' && <VentasTab proyectoId={proyecto.id} />}
+
+        {activeTab === 'comisiones' && <ComisionesTab proyectoId={proyecto.id} />}
 
         {activeTab === 'documentos' && (
           <div className="p-6 text-center text-gray-500">

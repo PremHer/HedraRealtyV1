@@ -8,7 +8,8 @@ import {
   ShoppingCart,
   DollarSign,
   TrendingUp,
-  LogOut
+  LogOut,
+  Award
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -19,6 +20,7 @@ const navItems = [
   { to: '/proyectos', icon: FolderKanban, label: 'Proyectos' },
   { to: '/usuarios', icon: UserCog, label: 'Usuarios' },
   { to: '/clientes', icon: Users, label: 'Clientes' },
+  { to: '/promotores', icon: Award, label: 'Promotores' },
   { to: '/ventas', icon: ShoppingCart, label: 'Ventas' },
   { to: '/cobranza', icon: DollarSign, label: 'Cobranza' },
   { to: '/reportes', icon: TrendingUp, label: 'Reportes' },
