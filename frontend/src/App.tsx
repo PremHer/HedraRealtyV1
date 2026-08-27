@@ -11,6 +11,8 @@ import { ClientesPage } from './pages/clientes/ClientesPage';
 import { LotesPage } from './pages/lotes/LotesPage';
 import { VentasPage } from './pages/ventas/VentasPage';
 import { PromotoresPage } from './pages/promotores/PromotoresPage';
+import { AuditLoginsPage } from './pages/audit/AuditLoginsPage';
+import { WorkplacesPage } from './pages/workplaces/WorkplacesPage';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 import { MainLayout } from './components/layout/MainLayout';
 
@@ -29,6 +31,8 @@ function App() {
             }
           >
             <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/auditoria-accesos" element={<AuditLoginsPage />} />
+            <Route path="/sedes" element={<WorkplacesPage />} />
             <Route path="/empresas" element={<EmpresasPage />} />
             <Route path="/proyectos" element={<ProyectosPage />} />
             <Route path="/proyectos/:id" element={<ProyectoDetailPage />} />

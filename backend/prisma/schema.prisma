@@ -121,13 +121,19 @@ model User {
   role      UserRole   @default(VENDEDOR)
   status    UserStatus @default(ACTIVE)
 
+  defaultWorkplaceId String?
+  lastLoginAt        DateTime?
+  lastLoginIp        String?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   // Relations
+  workplace             Workplace?    @relation(fields: [defaultWorkplaceId], references: [id])
   empresasRepresentadas Empresa[]     @relation("RepresentanteLegal")
   promotor              Promotor?
   auditLogs             AuditLog[]
+  loginAudits           LoginAudit[]
   notifications         Notification[]
 
   @@map("users")
@@ -694,3 +700,85 @@ model AuditLog {
 
   @@map("audit_logs")
 }
+
+// ============================================
+// SEDES Y LUGARES DE TRABAJO
+// ============================================
+
+model Workplace {
+  id             String   @id @default(cuid())
+  nombre         String   // Ej: "Oficina Principal San Isidro", "Caseta Proyecto El Sol"
+  codigo         String?  @unique
+  direccion      String
+  referencia     String?
+  latitud        Float    // Coordenadas GPS
+  longitud       Float
+  radioMetros    Int      @default(150) // Tolerancia en metros para geocerca (ej. 150m)
+  ipsAutorizadas String?  // IPs públicas corporativas separadas por comas (opcional)
+  esActivo       Boolean  @default(true)
+  
+  empresaId      String?
+  proyectoId     String?
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // Relations
+  users          User[]
+  loginAudits    LoginAudit[]
+
+  @@map("workplaces")
+}
+
+// ============================================
+// AUDITORÍA DE INICIOS DE SESIÓN
+// ============================================
+
+model LoginAudit {
+  id                 String   @id @default(cuid())
+  userId             String?
+  email              String
+  status             String   // SUCCESS, FAILED_CREDENTIALS, SUSPENDED_USER, etc.
+  
+  // Conexión de Red
+  ipAddress          String
+  ipCountry          String?
+  ipRegion           String?
+  ipCity             String?
+  ipIsp              String?
+  ipLat              Float?
+  ipLng              Float?
+  
+  // Datos de Navegador y Hardware
+  userAgent          String?
+  browser            String?  // Ej: "Chrome 122"
+  os                 String?  // Ej: "Windows 11", "Android 14"
+  device             String?  // "Desktop", "Mobile", "Tablet"
+  
+  // Georreferenciación y GPS
+  gpsLat             Float?
+  gpsLng             Float?
+  gpsAccuracy        Float?
+  resolvedAddress    String?  // Dirección aproximada legible
+  
+  // Análisis de Lugar de Trabajo
+  isWorkplace        Boolean  @default(false)
+  matchedWorkplaceId String?
+  distanceToWorkplace Float?  // Distancia en metros a la sede asignada o más cercana
+  
+  // Alertas / Anomalías
+  isSuspicious       Boolean  @default(false)
+  suspiciousReason   String?
+  
+  createdAt          DateTime @default(now())
+
+  // Relations
+  user               User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  matchedWorkplace   Workplace?  @relation(fields: [matchedWorkplaceId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([createdAt])
+  @@index([isWorkplace])
+  @@map("login_audits")
+}
+

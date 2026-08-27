@@ -19,6 +19,17 @@ export class UsersService {
         birthDate: true,
         gender: true,
         status: true,
+        defaultWorkplaceId: true,
+        workplace: {
+          select: {
+            id: true,
+            nombre: true,
+            direccion: true,
+            radioMetros: true,
+          },
+        },
+        lastLoginAt: true,
+        lastLoginIp: true,
         createdAt: true,
         updatedAt: true,
       },
@@ -42,6 +53,17 @@ export class UsersService {
         birthDate: true,
         gender: true,
         status: true,
+        defaultWorkplaceId: true,
+        workplace: {
+          select: {
+            id: true,
+            nombre: true,
+            direccion: true,
+            radioMetros: true,
+          },
+        },
+        lastLoginAt: true,
+        lastLoginIp: true,
         createdAt: true,
         updatedAt: true,
       },
@@ -70,6 +92,7 @@ export class UsersService {
     phone?: string;
     birthDate?: string;
     gender?: any;
+    defaultWorkplaceId?: string;
   }) {
     // Verificar si el email ya existe
     const existingUser = await this.findByEmail(data.email);
@@ -97,6 +120,8 @@ export class UsersService {
         birthDate: true,
         gender: true,
         status: true,
+        defaultWorkplaceId: true,
+        workplace: true,
         createdAt: true,
         updatedAt: true,
       },
@@ -118,6 +143,7 @@ export class UsersService {
       birthDate?: string;
       gender?: any;
       status?: any;
+      defaultWorkplaceId?: string | null;
     },
   ) {
     // Verificar que el usuario existe
@@ -158,6 +184,10 @@ export class UsersService {
         birthDate: true,
         gender: true,
         status: true,
+        defaultWorkplaceId: true,
+        workplace: true,
+        lastLoginAt: true,
+        lastLoginIp: true,
         createdAt: true,
         updatedAt: true,
       },
@@ -177,5 +207,3 @@ export class UsersService {
     return { message: 'Usuario eliminado exitosamente' };
   }
 }
-
-

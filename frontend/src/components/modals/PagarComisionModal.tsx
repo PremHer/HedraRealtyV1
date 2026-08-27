@@ -72,7 +72,7 @@ export function PagarComisionModal({ comision, onClose, onSuccess }: PagarComisi
               <div>
                 <span className="text-blue-700">Promotor:</span>
                 <p className="font-medium text-blue-900">
-                  {comision.promotor.user.firstName} {comision.promotor.user.lastName}
+                  {comision.promotor?.user?.firstName || ''} {comision.promotor?.user?.lastName || ''}
                 </p>
               </div>
               <div>

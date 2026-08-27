@@ -26,8 +26,8 @@ export class AuthController {
   @ApiOperation({ summary: 'Iniciar sesion' })
   @ApiResponse({ status: 200, description: 'Login exitoso' })
   @ApiResponse({ status: 401, description: 'Credenciales invalidas' })
-  async login(@Body() loginDto: LoginDto, @Request() req) {
-    return this.authService.login(req.user);
+  async login(@Body() loginDto: LoginDto, @Request() req: any) {
+    return this.authService.login(req.user, req, loginDto);
   }
 
   @Post('refresh')

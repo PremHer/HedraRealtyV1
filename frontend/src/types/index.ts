@@ -5,3 +5,5 @@ export * from './user';
 export * from './cliente';
 export * from './lote';
 export * from './venta';
+export * from './workplace';
+export * from './audit';

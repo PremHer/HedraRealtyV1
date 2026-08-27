@@ -1,5 +1,16 @@
 import { useState, useEffect } from 'react';
-import { Users as UsersIcon, Plus, Edit, Trash2, UserCheck, UserX, ShieldAlert } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import {
+  Users as UsersIcon,
+  Plus,
+  Edit,
+  Trash2,
+  UserCheck,
+  UserX,
+  ShieldAlert,
+  Building2,
+  ShieldCheck,
+} from 'lucide-react';
 import { userService } from '../../services/userService';
 import { toast } from 'sonner';
 import type { User } from '../../types';
@@ -38,6 +49,7 @@ const statusLabels: Record<UserStatus, string> = {
 };
 
 export function UsersPage() {
+  const navigate = useNavigate();
   const { hasPermission, isLoading: authLoading } = useAuth();
   const [users, setUsers] = useState<User[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -56,7 +68,7 @@ export function UsersPage() {
     if (!canReadUsers) {
       setIsLoading(false);
       setUsers([]);
-      setErrorMessage('No tienes permisos para visualizar esta seccion.');
+      setErrorMessage('No tienes permisos para visualizar esta sección.');
       return;
     }
 
@@ -74,7 +86,7 @@ export function UsersPage() {
     } catch (error: any) {
       console.error('Error loading users:', error);
       if (error.response?.status === 403) {
-        setErrorMessage('No tienes permisos para visualizar esta seccion.');
+        setErrorMessage('No tienes permisos para visualizar esta sección.');
       } else {
         toast.error(error.response?.data?.message || 'Error al cargar usuarios');
       }
@@ -84,7 +96,7 @@ export function UsersPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Estas seguro de eliminar este usuario?')) return;
+    if (!confirm('¿Estás seguro de eliminar este usuario?')) return;
 
     try {
       await userService.delete(id);
@@ -98,10 +110,13 @@ export function UsersPage() {
 
   const handleToggleStatus = async (id: string, currentStatus: UserStatus) => {
     try {
-      const newStatus = currentStatus === UserStatus.ACTIVE ? UserStatus.INACTIVE : UserStatus.ACTIVE;
+      const newStatus =
+        currentStatus === UserStatus.ACTIVE ? UserStatus.INACTIVE : UserStatus.ACTIVE;
       await userService.toggleStatus(id, newStatus);
       toast.success(
-        newStatus === UserStatus.ACTIVE ? 'Usuario activado exitosamente' : 'Usuario desactivado exitosamente'
+        newStatus === UserStatus.ACTIVE
+          ? 'Usuario activado exitosamente'
+          : 'Usuario desactivado exitosamente'
       );
       loadUsers();
     } catch (error: any) {
@@ -143,21 +158,28 @@ export function UsersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50/50 pb-12">
       {/* Header */}
-      <header className="bg-white shadow">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <header className="bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <UsersIcon className="w-8 h-8 text-primary-600" />
-              <h1 className="text-2xl font-bold text-gray-900">Usuarios</h1>
+              <div className="p-2.5 bg-primary-50 rounded-xl border border-primary-100">
+                <UsersIcon className="w-7 h-7 text-primary-600" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold text-gray-900">Usuarios</h1>
+                <p className="text-sm text-gray-500">
+                  Gestión de colaboradores, roles y asignación de sedes
+                </p>
+              </div>
             </div>
             {canManageUsers && (
               <button
                 onClick={() => handleOpenModal()}
-                className="flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition"
+                className="flex items-center gap-2 px-4 py-2.5 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition font-medium shadow-sm shadow-primary-600/20"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-4 h-4" />
                 Nuevo Usuario
               </button>
             )}
@@ -168,7 +190,7 @@ export function UsersPage() {
       {/* Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {users.length === 0 ? (
-          <div className="bg-white rounded-lg shadow-sm p-12 text-center">
+          <div className="bg-white rounded-2xl shadow-sm p-12 text-center border border-gray-200">
             <UsersIcon className="w-16 h-16 text-gray-400 mx-auto mb-4" />
             <h3 className="text-lg font-medium text-gray-900 mb-2">
               No hay usuarios registrados
@@ -176,64 +198,60 @@ export function UsersPage() {
             <p className="text-gray-600">Comienza creando tu primer usuario</p>
           </div>
         ) : (
-          <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-200/80 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
+                <thead className="bg-gray-50/80">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                       Usuario
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                       Email
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                       Rol
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                      Sede Asignada
+                    </th>
+                    <th className="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                       Estado
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      DNI
+                    <th className="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                      Último Acceso
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Telefono
-                    </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Fecha Nac.
-                    </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Sexo
-                    </th>
-                    <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
                       Acciones
                     </th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+                <tbody className="bg-white divide-y divide-gray-100">
                   {users.map((user) => (
-                    <tr key={user.id} className="hover:bg-gray-50">
+                    <tr key={user.id} className="hover:bg-gray-50/70 transition">
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center">
-                          <div className="flex-shrink-0 h-10 w-10 bg-primary-100 rounded-full flex items-center justify-center">
-                            <span className="text-primary-600 font-medium">
+                          <div className="flex-shrink-0 h-9 w-9 bg-primary-100 rounded-full flex items-center justify-center">
+                            <span className="text-primary-700 font-bold text-xs">
                               {user.firstName[0]}
                               {user.lastName[0]}
                             </span>
                           </div>
-                          <div className="ml-4">
-                            <div className="text-sm font-medium text-gray-900">
+                          <div className="ml-3">
+                            <div className="text-sm font-semibold text-gray-900">
                               {user.firstName} {user.lastName}
                             </div>
+                            <div className="text-xs text-gray-400">DNI: {user.dni || '-'}</div>
                           </div>
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">{user.email}</div>
+                        <div className="text-sm text-gray-800">{user.email}</div>
+                        {user.phone && <div className="text-xs text-gray-400">{user.phone}</div>}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span
-                          className={`px-2 py-1 text-xs rounded-full ${
+                          className={`px-2.5 py-1 text-xs font-medium rounded-full ${
                             roleColors[user.role]
                           }`}
                         >
@@ -241,67 +259,87 @@ export function UsersPage() {
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
+                        {user.workplace ? (
+                          <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-700 bg-gray-100 px-2.5 py-1 rounded-lg border border-gray-200">
+                            <Building2 className="w-3.5 h-3.5 text-primary-600" />
+                            {user.workplace.nombre}
+                          </span>
+                        ) : (
+                          <span className="text-xs text-gray-400 italic">Cualquier sede</span>
+                        )}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
                         <span
-                          className={`px-2 py-1 text-xs rounded-full ${
+                          className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${
                             user.status === UserStatus.ACTIVE
-                              ? 'bg-green-100 text-green-800'
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                               : user.status === UserStatus.SUSPENDED
-                              ? 'bg-yellow-100 text-yellow-800'
-                              : 'bg-red-100 text-red-800'
+                              ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                              : 'bg-red-50 text-red-700 border border-red-200'
                           }`}
                         >
                           {statusLabels[user.status]}
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">{user.dni || '-'}</div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">{user.phone || '-'}</div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">
-                          {user.birthDate ? new Date(user.birthDate).toLocaleDateString('es-PE') : '-'}
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">{user.gender || '-'}</div>
+                        {user.lastLoginAt ? (
+                          <div className="text-xs text-gray-700">
+                            <p className="font-medium">
+                              {new Date(user.lastLoginAt).toLocaleDateString('es-PE')}
+                            </p>
+                            <p className="text-gray-400 font-mono">
+                              {new Date(user.lastLoginAt).toLocaleTimeString('es-PE', {
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })}
+                            </p>
+                          </div>
+                        ) : (
+                          <span className="text-xs text-gray-400">Sin ingresos</span>
+                        )}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                         {canManageUsers ? (
-                          <div className="flex items-center justify-end gap-2">
+                          <div className="flex items-center justify-end gap-1.5">
+                            <button
+                              onClick={() => navigate(`/auditoria-accesos?userId=${user.id}`)}
+                              className="p-1.5 text-primary-600 hover:bg-primary-50 rounded-lg transition"
+                              title="Ver historial de accesos y ubicación"
+                            >
+                              <ShieldCheck className="w-4 h-4" />
+                            </button>
                             <button
                               onClick={() => handleToggleStatus(user.id, user.status)}
-                              className={`p-2 rounded ${
+                              className={`p-1.5 rounded-lg transition ${
                                 user.status === UserStatus.ACTIVE
-                                  ? 'text-orange-600 hover:text-orange-700 hover:bg-orange-50'
-                                  : 'text-green-600 hover:text-green-700 hover:bg-green-50'
+                                  ? 'text-amber-600 hover:bg-amber-50'
+                                  : 'text-emerald-600 hover:bg-emerald-50'
                               }`}
                               title={user.status === UserStatus.ACTIVE ? 'Desactivar' : 'Activar'}
                             >
                               {user.status === UserStatus.ACTIVE ? (
-                                <UserX className="w-5 h-5" />
+                                <UserX className="w-4 h-4" />
                               ) : (
-                                <UserCheck className="w-5 h-5" />
+                                <UserCheck className="w-4 h-4" />
                               )}
                             </button>
                             <button
                               onClick={() => handleOpenModal(user)}
-                              className="text-blue-600 hover:text-blue-700 p-2 hover:bg-blue-50 rounded"
+                              className="text-blue-600 hover:bg-blue-50 p-1.5 rounded-lg transition"
                               title="Editar"
                             >
-                              <Edit className="w-5 h-5" />
+                              <Edit className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => handleDelete(user.id)}
-                              className="text-red-600 hover:text-red-700 p-2 hover:bg-red-50 rounded"
+                              className="text-red-600 hover:bg-red-50 p-1.5 rounded-lg transition"
                               title="Eliminar"
                             >
-                              <Trash2 className="w-5 h-5" />
+                              <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
                         ) : (
-                          <span className="text-sm text-gray-400">Sin permisos</span>
+                          <span className="text-xs text-gray-400">Solo lectura</span>
                         )}
                       </td>
                     </tr>
@@ -323,14 +361,3 @@ export function UsersPage() {
     </div>
   );
 }
-
-
-
-
-
-
-
-
-
-
-

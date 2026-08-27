@@ -1,5 +1,5 @@
 
-import { useState, useEffect, type FormEvent, ChangeEvent } from 'react';
+import { useState, useEffect, type FormEvent, type ChangeEvent } from 'react';
 import { X, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { ventaService, type Promotor } from '../../services/ventaService';
@@ -251,12 +251,12 @@ export function VentaFormModal({ venta, proyectoIdProp, onClose, onSuccess }: Ve
   // Generar cronograma con montos enteros
   const generarCronograma = () => {
     if (!cuotasFijas || !numeroCuotas || !fechaPrimeraCuota) {
-      return [];
+      return { cuotas: [] as Array<{ numero: number; monto: number; fecha: Date }>, montoTotal: 0 };
     }
 
     const numCuotas = parseInt(numeroCuotas, 10);
     if (numCuotas <= 0 || saldoEstimado <= 0) {
-      return [];
+      return { cuotas: [] as Array<{ numero: number; monto: number; fecha: Date }>, montoTotal: 0 };
     }
 
     let montoTotal = saldoEstimado;
@@ -760,7 +760,7 @@ export function VentaFormModal({ venta, proyectoIdProp, onClose, onSuccess }: Ve
                       <option value="">Seleccionar promotor</option>
                       {promotores.map((promotor) => (
                         <option key={promotor.id} value={promotor.id}>
-                          {promotor.nombres} {promotor.apellidos} - {promotor.tipo === 'EMPLEADO' ? 'Empleado' : 'Independiente'}
+                          {promotor.user?.firstName || ''} {promotor.user?.lastName || ''} - {promotor.tipo === 'EMPLEADO' ? 'Empleado' : 'Independiente'}
                         </option>
                       ))}
                     </select>

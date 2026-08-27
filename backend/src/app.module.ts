@@ -11,6 +11,8 @@ import { ClientesModule } from './modules/clientes/clientes.module';
 import { LotesModule } from './modules/lotes/lotes.module';
 import { ManzanasModule } from './modules/manzanas/manzanas.module';
 import { VentasModule } from './modules/ventas/ventas.module';
+import { WorkplacesModule } from './modules/workplaces/workplaces.module';
+import { AuditModule } from './modules/audit/audit.module';
 
 @Module({
   imports: [
@@ -18,7 +20,9 @@ import { VentasModule } from './modules/ventas/ventas.module';
       isGlobal: true,
     }),
     PrismaModule,
+    AuditModule,
     AuthModule,
+    WorkplacesModule,
     EmpresasModule,
     ProyectosModule,
     UsersModule,

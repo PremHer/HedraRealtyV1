@@ -1,7 +1,8 @@
-import { Injectable, UnauthorizedException, ConflictException } from '@nestjs/common';
+import { Injectable, UnauthorizedException, ConflictException, Inject, forwardRef } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '@/common/prisma/prisma.service';
+import { AuditService } from '../audit/audit.service';
 import * as bcrypt from 'bcrypt';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
@@ -12,24 +13,60 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
+    private readonly auditService: AuditService,
   ) {}
 
-  async validateUser(email: string, password: string): Promise<any> {
+  async validateUser(email: string, password: string, req?: any): Promise<any> {
     const user = await this.prisma.user.findUnique({
       where: { email },
+      include: {
+        workplace: true,
+      },
     });
 
     if (!user) {
+      if (req) {
+        await this.auditService.recordLoginAttempt({
+          email,
+          status: 'FAILED_CREDENTIALS',
+          req,
+          gpsLat: req.body?.latitude,
+          gpsLng: req.body?.longitude,
+          gpsAccuracy: req.body?.accuracy,
+        });
+      }
       return null;
     }
 
     const isPasswordValid = await bcrypt.compare(password, user.password);
 
     if (!isPasswordValid) {
+      if (req) {
+        await this.auditService.recordLoginAttempt({
+          userId: user.id,
+          email,
+          status: 'FAILED_CREDENTIALS',
+          req,
+          gpsLat: req.body?.latitude,
+          gpsLng: req.body?.longitude,
+          gpsAccuracy: req.body?.accuracy,
+        });
+      }
       return null;
     }
 
     if (user.status !== 'ACTIVE') {
+      if (req) {
+        await this.auditService.recordLoginAttempt({
+          userId: user.id,
+          email,
+          status: user.status === 'SUSPENDED' ? 'SUSPENDED_USER' : 'INACTIVE_USER',
+          req,
+          gpsLat: req.body?.latitude,
+          gpsLng: req.body?.longitude,
+          gpsAccuracy: req.body?.accuracy,
+        });
+      }
       throw new UnauthorizedException('Usuario inactivo o suspendido');
     }
 
@@ -87,19 +124,42 @@ export class AuthService {
     };
   }
 
-  async login(user: any) {
+  async login(user: any, req?: any, loginDto?: LoginDto) {
     const tokens = await this.generateTokens(user.id, user.email, user.role);
+
+    // Registrar auditoría de login exitoso
+    let auditRecord: any = null;
+    if (req) {
+      auditRecord = await this.auditService.recordLoginAttempt({
+        userId: user.id,
+        email: user.email,
+        status: 'SUCCESS',
+        req,
+        gpsLat: loginDto?.latitude,
+        gpsLng: loginDto?.longitude,
+        gpsAccuracy: loginDto?.accuracy,
+      });
+    }
 
     return {
       user,
       ...tokens,
+      workplaceCheck: auditRecord
+        ? {
+            isWorkplace: auditRecord.isWorkplace,
+            matchedWorkplaceId: auditRecord.matchedWorkplaceId,
+            distanceToWorkplace: auditRecord.distanceToWorkplace,
+            resolvedAddress: auditRecord.resolvedAddress,
+            city: auditRecord.ipCity,
+          }
+        : null,
     };
   }
 
   async refreshToken(refreshToken: string) {
     try {
       const payload = this.jwtService.verify(refreshToken, {
-        secret: this.configService.get<string>('JWT_REFRESH_SECRET'),
+        secret: this.configService.get<string>('JWT_REFRESH_SECRET') || 'your-super-secret-refresh-key-change-in-production',
       });
 
       const user = await this.prisma.user.findUnique({
@@ -111,6 +171,8 @@ export class AuthService {
           lastName: true,
           role: true,
           status: true,
+          defaultWorkplaceId: true,
+          workplace: true,
         },
       });
 
@@ -134,12 +196,12 @@ export class AuthService {
 
     const [accessToken, refreshToken] = await Promise.all([
       this.jwtService.signAsync(payload, {
-        secret: this.configService.get<string>('JWT_SECRET'),
-        expiresIn: this.configService.get<string>('JWT_EXPIRES_IN'),
+        secret: this.configService.get<string>('JWT_SECRET') || 'your-super-secret-jwt-key-change-in-production',
+        expiresIn: this.configService.get<string>('JWT_EXPIRES_IN') || '10h',
       }),
       this.jwtService.signAsync(payload, {
-        secret: this.configService.get<string>('JWT_REFRESH_SECRET'),
-        expiresIn: this.configService.get<string>('JWT_REFRESH_EXPIRES_IN'),
+        secret: this.configService.get<string>('JWT_REFRESH_SECRET') || 'your-super-secret-refresh-key-change-in-production',
+        expiresIn: this.configService.get<string>('JWT_REFRESH_EXPIRES_IN') || '14h',
       }),
     ]);
 
@@ -161,6 +223,17 @@ export class AuthService {
         dni: true,
         role: true,
         status: true,
+        defaultWorkplaceId: true,
+        workplace: {
+          select: {
+            id: true,
+            nombre: true,
+            direccion: true,
+            radioMetros: true,
+          },
+        },
+        lastLoginAt: true,
+        lastLoginIp: true,
         createdAt: true,
         updatedAt: true,
       },

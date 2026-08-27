@@ -72,16 +72,16 @@ export function LotesPage() {
   };
 
   const getStatusBadge = (status: UnitStatus) => {
-    const styles = {
+    const styles: Record<UnitStatus, string> = {
       DISPONIBLE: 'bg-green-100 text-green-700',
-      RESERVADO: 'bg-yellow-100 text-yellow-700',
+      SEPARADO: 'bg-purple-100 text-purple-700',
       VENDIDO: 'bg-blue-100 text-blue-700',
       REVERTIDO: 'bg-red-100 text-red-700',
     };
 
-    const labels = {
+    const labels: Record<UnitStatus, string> = {
       DISPONIBLE: 'Disponible',
-      RESERVADO: 'Reservado',
+      SEPARADO: 'Separado',
       VENDIDO: 'Vendido',
       REVERTIDO: 'Revertido',
     };

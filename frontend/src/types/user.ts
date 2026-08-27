@@ -1,3 +1,5 @@
+import type { Workplace } from './workplace';
+
 export const UserRole = {
   SUPER_ADMIN: 'SUPER_ADMIN',
   ADMIN: 'ADMIN',
@@ -36,6 +38,10 @@ export interface User {
   birthDate?: string;
   gender?: Gender;
   status: UserStatus;
+  defaultWorkplaceId?: string;
+  workplace?: Workplace;
+  lastLoginAt?: string;
+  lastLoginIp?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -50,6 +56,7 @@ export interface CreateUserRequest {
   phone?: string;
   birthDate?: string;
   gender?: Gender;
+  defaultWorkplaceId?: string;
 }
 
 export interface UpdateUserRequest {
@@ -63,4 +70,5 @@ export interface UpdateUserRequest {
   birthDate?: string;
   gender?: Gender;
   status?: UserStatus;
+  defaultWorkplaceId?: string | null;
 }
