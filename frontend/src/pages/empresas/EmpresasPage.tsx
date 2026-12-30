@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Building2, Plus, Trash2, Users, Edit } from 'lucide-react';
+import { Building2, Plus, Trash2, Users, Edit, MapPin, Phone, Mail } from 'lucide-react';
 import { empresaService } from '../../services/empresaService';
 import { toast } from 'sonner';
 import type { Empresa } from '../../types';
@@ -77,18 +77,18 @@ export function EmpresasPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-full flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-full bg-gray-50">
       {/* Header */}
       <header className="bg-white shadow">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <Building2 className="w-8 h-8 text-primary-600" />
               <h1 className="text-2xl font-bold text-gray-900">Empresas</h1>
@@ -105,9 +105,9 @@ export function EmpresasPage() {
       </header>
 
       {/* Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
         {empresas.length === 0 ? (
-          <div className="bg-white rounded-lg shadow-sm p-12 text-center">
+          <div className="bg-white rounded-lg shadow-sm p-6 sm:p-12 text-center">
             <Building2 className="w-16 h-16 text-gray-400 mx-auto mb-4" />
             <h3 className="text-lg font-medium text-gray-900 mb-2">
               No hay empresas registradas
@@ -117,15 +117,15 @@ export function EmpresasPage() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {empresas.map((empresa) => (
               <div
                 key={empresa.id}
-                className="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition"
+                className="bg-white rounded-lg shadow-sm p-4 sm:p-6 hover:shadow-md transition"
               >
                 <div className="flex items-start justify-between mb-4">
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-1 break-words">
                       {empresa.razonSocial}
                     </h3>
                     <p className="text-sm text-gray-600">RUC: {empresa.ruc}</p>
@@ -151,20 +151,23 @@ export function EmpresasPage() {
                 </div>
 
                 {empresa.direccion && (
-                  <p className="text-sm text-gray-600 mb-2">
-                    ?Y?? {empresa.direccion}
+                  <p className="flex items-start gap-2 text-sm text-gray-600 mb-2">
+                    <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                    <span className="min-w-0 break-words">{empresa.direccion}</span>
                   </p>
                 )}
 
                 {empresa.telefono && (
-                  <p className="text-sm text-gray-600 mb-2">
-                    ?Y?z {empresa.telefono}
+                  <p className="flex items-start gap-2 text-sm text-gray-600 mb-2">
+                    <Phone className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                    <a href={`tel:${empresa.telefono}`}>{empresa.telefono}</a>
                   </p>
                 )}
 
                 {empresa.email && (
-                  <p className="text-sm text-gray-600 mb-4">
-                    a??i?? {empresa.email}
+                  <p className="flex items-start gap-2 text-sm text-gray-600 mb-4">
+                    <Mail className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                    <a href={`mailto:${empresa.email}`} className="min-w-0 break-all">{empresa.email}</a>
                   </p>
                 )}
 

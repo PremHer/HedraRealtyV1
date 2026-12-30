@@ -49,10 +49,10 @@ export function WorkplacesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50 pb-12">
+    <div className="min-h-full bg-gray-50/50 pb-12">
       {/* Header */}
       <header className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="p-2.5 bg-primary-50 rounded-xl border border-primary-100">
@@ -67,7 +67,7 @@ export function WorkplacesPage() {
             </div>
             <button
               onClick={() => handleOpenModal()}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-sm font-semibold transition shadow-sm shadow-primary-600/20"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-sm font-semibold transition shadow-sm shadow-primary-600/20"
             >
               <Plus className="w-4 h-4" />
               <span>Nueva Sede de Trabajo</span>
@@ -77,14 +77,14 @@ export function WorkplacesPage() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-6">
         {isLoading ? (
-          <div className="bg-white rounded-2xl p-12 text-center text-gray-500 shadow-sm border border-gray-200">
+          <div className="bg-white rounded-2xl p-6 sm:p-12 text-center text-gray-500 shadow-sm border border-gray-200">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600 mx-auto mb-3"></div>
             <p className="text-sm">Cargando sedes de trabajo...</p>
           </div>
         ) : workplaces.length === 0 ? (
-          <div className="bg-white rounded-2xl p-12 text-center shadow-sm border border-gray-200 max-w-lg mx-auto">
+          <div className="bg-white rounded-2xl p-6 sm:p-12 text-center shadow-sm border border-gray-200 max-w-lg mx-auto">
             <div className="w-16 h-16 bg-primary-50 text-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
               <Building2 className="w-8 h-8" />
             </div>
@@ -101,15 +101,15 @@ export function WorkplacesPage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {workplaces.map((wp) => (
               <div
                 key={wp.id}
-                className="bg-white rounded-2xl shadow-sm border border-gray-200/80 p-6 flex flex-col justify-between hover:shadow-md transition group"
+                className="bg-white rounded-2xl shadow-sm border border-gray-200/80 p-4 sm:p-6 flex flex-col justify-between hover:shadow-md transition group"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-2.5 min-w-0">
                       <div className="p-2 bg-primary-50 rounded-xl text-primary-600 group-hover:bg-primary-600 group-hover:text-white transition">
                         <Building2 className="w-5 h-5" />
                       </div>
@@ -151,9 +151,9 @@ export function WorkplacesPage() {
                     </div>
 
                     {wp.ipsAutorizadas && (
-                      <div className="flex items-center gap-2 pl-6">
-                        <Globe className="w-3.5 h-3.5 text-blue-600" />
-                        <span className="truncate" title={wp.ipsAutorizadas}>
+                      <div className="flex items-center gap-2 pl-6 min-w-0">
+                        <Globe className="flex-shrink-0 w-3.5 h-3.5 text-blue-600" />
+                        <span className="min-w-0 break-words lg:truncate" title={wp.ipsAutorizadas}>
                           IPs: <code className="font-mono text-gray-800">{wp.ipsAutorizadas}</code>
                         </span>
                       </div>

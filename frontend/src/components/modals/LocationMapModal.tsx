@@ -24,16 +24,16 @@ export function LocationMapModal({ audit, isOpen, onClose }: LocationMapModalPro
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full overflow-hidden border border-gray-100 animate-in fade-in zoom-in-95 duration-200">
+    <div className="modal-overlay">
+      <div className="modal-panel max-w-4xl">
         {/* Header */}
-        <div className="px-6 py-4 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className={`p-2.5 rounded-xl ${audit.isWorkplace ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}`}>
+        <div className="sticky top-0 z-10 gap-3 px-4 sm:px-6 py-3 sm:py-4 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white flex items-center justify-between">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className={`flex-shrink-0 p-2.5 rounded-xl ${audit.isWorkplace ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}`}>
               {audit.isWorkplace ? <Building2 className="w-6 h-6" /> : <MapPin className="w-6 h-6" />}
             </div>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-lg font-bold">Detalle de Acceso y Ubicación</h3>
                 <span
                   className={`px-2.5 py-0.5 text-xs font-semibold rounded-full border ${
@@ -51,7 +51,7 @@ export function LocationMapModal({ audit, isOpen, onClose }: LocationMapModalPro
                     : 'Acceso Remoto 🏠'}
                 </span>
               </div>
-              <p className="text-xs text-gray-300">
+              <p className="text-xs text-gray-300 break-words">
                 {audit.user ? `${audit.user.firstName} ${audit.user.lastName} (${audit.user.email})` : audit.email} •{' '}
                 {new Date(audit.createdAt).toLocaleString('es-PE')}
               </p>
@@ -59,16 +59,16 @@ export function LocationMapModal({ audit, isOpen, onClose }: LocationMapModalPro
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-white/10 transition"
+            aria-label="Cerrar" className="flex-shrink-0 p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-white/10 transition"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
           {/* Mapa */}
-          <div className="relative rounded-xl overflow-hidden border border-gray-200 shadow-inner bg-gray-100 h-72">
+          <div className="relative rounded-xl overflow-hidden border border-gray-200 shadow-inner bg-gray-100 h-56 sm:h-72">
             <iframe
               title="Mapa de Ubicación"
               src={osmEmbedUrl}
@@ -180,7 +180,7 @@ export function LocationMapModal({ audit, isOpen, onClose }: LocationMapModalPro
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 bg-gray-50 border-t border-gray-200 flex justify-end">
+        <div className="px-4 sm:px-6 py-4 bg-gray-50 border-t border-gray-200 flex justify-end">
           <button
             onClick={onClose}
             className="px-5 py-2 bg-gray-800 text-white rounded-xl text-sm font-medium hover:bg-gray-700 transition shadow-sm"

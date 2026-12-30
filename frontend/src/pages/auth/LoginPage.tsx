@@ -83,10 +83,10 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-700 via-primary-800 to-gray-900 px-4">
+    <div className="min-h-dvh flex items-center justify-center bg-gradient-to-br from-primary-700 via-primary-800 to-gray-900 px-4 py-6">
       <div className="max-w-md w-full">
         {/* Logo y título */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-6 sm:mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white shadow-lg mb-4">
             <LogIn className="w-8 h-8 text-primary-600" />
           </div>
@@ -95,8 +95,8 @@ export function LoginPage() {
         </div>
 
         {/* Formulario */}
-        <div className="bg-white rounded-2xl shadow-2xl p-8 border border-gray-100">
-          <div className="flex items-center justify-between mb-6">
+        <div className="bg-white rounded-2xl shadow-2xl p-5 sm:p-8 border border-gray-100">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
             <h2 className="text-2xl font-bold text-gray-900">Iniciar Sesión</h2>
             <div className="flex items-center gap-1 text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 font-medium">
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -112,6 +112,8 @@ export function LoginPage() {
               <input
                 id="email"
                 type="email"
+                autoComplete="username"
+                autoCapitalize="none"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -127,6 +129,7 @@ export function LoginPage() {
               <input
                 id="password"
                 type="password"
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required

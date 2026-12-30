@@ -107,21 +107,21 @@ export function LoteFormModal({ lote, manzanaId, onClose, onSuccess }: LoteFormM
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between p-6 border-b sticky top-0 bg-white z-10">
+    <div className="modal-overlay">
+      <div className="modal-panel max-w-4xl">
+        <div className="modal-header">
           <h2 className="text-xl font-semibold">
             {lote ? `Editar Lote ${lote.numero}` : 'Nuevo Lote'}
           </h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition"
+            aria-label="Cerrar" className="text-gray-400 hover:text-gray-600 transition"
           >
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-6">
+        <form onSubmit={handleSubmit} className="modal-body space-y-6">
           {/* Información Básica */}
           <div>
             <h3 className="text-lg font-medium text-gray-900 mb-4">Información Básica</h3>
@@ -323,7 +323,7 @@ export function LoteFormModal({ lote, manzanaId, onClose, onSuccess }: LoteFormM
           )}
 
           {/* Buttons */}
-          <div className="flex justify-end gap-3 pt-4 border-t">
+          <div className="modal-footer">
             <button
               type="button"
               onClick={onClose}

@@ -115,12 +115,12 @@ export function WorkplaceFormModal({
   const osmPreviewUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${longitud - 0.005}%2C${latitud - 0.004}%2C${longitud + 0.005}%2C${latitud + 0.004}&layer=mapnik&marker=${latitud}%2C${longitud}`;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-gray-100 animate-in fade-in zoom-in-95 duration-200">
+    <div className="modal-overlay">
+      <div className="modal-panel max-w-2xl">
         {/* Header */}
-        <div className="px-6 py-4 bg-gray-900 text-white flex items-center justify-between">
+        <div className="sticky top-0 z-10 gap-3 px-4 sm:px-6 py-3 sm:py-4 bg-gray-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-primary-600 rounded-xl text-white">
+            <div className="flex-shrink-0 p-2 bg-primary-600 rounded-xl text-white">
               <Building2 className="w-5 h-5" />
             </div>
             <div>
@@ -134,14 +134,14 @@ export function WorkplaceFormModal({
           </div>
           <button
             onClick={onClose}
-            className="p-1 text-gray-400 hover:text-white rounded-lg hover:bg-white/10 transition"
+            aria-label="Cerrar" className="flex-shrink-0 p-1 text-gray-400 hover:text-white rounded-lg hover:bg-white/10 transition"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="modal-body space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
@@ -200,7 +200,7 @@ export function WorkplaceFormModal({
 
           {/* Configuración GPS y Geocerca */}
           <div className="p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold uppercase text-gray-700 tracking-wider">
                 <Navigation className="w-4 h-4 text-emerald-600" />
                 <span>Geolocalización GPS & Geocerca</span>
@@ -303,7 +303,7 @@ export function WorkplaceFormModal({
           </div>
 
           {/* Footer */}
-          <div className="pt-4 border-t border-gray-200 flex justify-end gap-3">
+          <div className="modal-footer">
             <button
               type="button"
               onClick={onClose}

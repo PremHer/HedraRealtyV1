@@ -108,7 +108,7 @@ export function VentasTab({ proyectoId }: VentasTabProps) {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
@@ -129,12 +129,12 @@ export function VentasTab({ proyectoId }: VentasTabProps) {
       </div>
 
       {/* Filters */}
-      <div className="flex items-center gap-4">
-        <div>
+      <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+        <div className="flex-1 sm:flex-none">
           <select
             value={soloActivos ? 'activos' : 'todos'}
             onChange={(e) => setSoloActivos(e.target.value === 'activos')}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
           >
             <option value="activos">Solo activas</option>
             <option value="todos">Todas (incluye revertidas)</option>
@@ -151,21 +151,21 @@ export function VentasTab({ proyectoId }: VentasTabProps) {
       </div>
 
       {/* Summary Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-          <p className="text-sm text-blue-600 font-medium">Total Ventas</p>
+      <div className="grid grid-cols-[repeat(3,minmax(min-content,1fr))] gap-2 sm:gap-4">
+        <div className="flex flex-col justify-between bg-blue-50 border border-blue-200 rounded-lg p-3 sm:p-4">
+          <p className="text-xs sm:text-sm text-blue-600 font-medium">Total Ventas</p>
           <p className="text-2xl font-bold text-blue-700 mt-1">
             {ventas.filter((v) => v.activo).length}
           </p>
         </div>
-        <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-          <p className="text-sm text-green-600 font-medium">Ventas al Contado</p>
+        <div className="flex flex-col justify-between bg-green-50 border border-green-200 rounded-lg p-3 sm:p-4">
+          <p className="text-xs sm:text-sm text-green-600 font-medium">Ventas al Contado</p>
           <p className="text-2xl font-bold text-green-700 mt-1">
             {ventas.filter((v) => v.activo && v.tipo === 'CONTADO').length}
           </p>
         </div>
-        <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-          <p className="text-sm text-purple-600 font-medium">Ventas Financiadas</p>
+        <div className="flex flex-col justify-between bg-purple-50 border border-purple-200 rounded-lg p-3 sm:p-4">
+          <p className="text-xs sm:text-sm text-purple-600 font-medium">Ventas Financiadas</p>
           <p className="text-2xl font-bold text-purple-700 mt-1">
             {ventas.filter((v) => v.activo && v.tipo === 'FINANCIADO').length}
           </p>
@@ -182,7 +182,7 @@ export function VentasTab({ proyectoId }: VentasTabProps) {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="table-cards w-full">
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -222,13 +222,13 @@ export function VentasTab({ proyectoId }: VentasTabProps) {
                   return (
                     <Fragment key={venta.id}>
                       <tr className="hover:bg-gray-50 border-b border-gray-200">
-                        <td className="px-4 py-3 text-sm text-gray-900">
+                        <td data-label="Lote" className="px-4 py-3 text-sm text-gray-900">
                           {venta.lote?.manzana?.codigo || '-'}-{venta.lote?.numero || '-'}
                         </td>
-                        <td className="px-4 py-3 text-sm text-gray-900">
+                        <td data-label="Cliente" data-cell="title" className="px-4 py-3 text-sm text-gray-900">
                           {venta.cliente?.nombres} {venta.cliente?.apellidos}
                         </td>
-                        <td className="px-4 py-3 text-sm">
+                        <td data-label="Tipo" className="px-4 py-3 text-sm">
                           <span
                             className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                               venta.tipo === 'CONTADO'
@@ -239,19 +239,19 @@ export function VentasTab({ proyectoId }: VentasTabProps) {
                             {venta.tipo}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-sm text-gray-900">
+                        <td data-label="Precio Venta" className="px-4 py-3 text-sm text-gray-900">
                           {formatCurrency(venta.precioVenta, venta.moneda)}
                         </td>
-                        <td className="px-4 py-3 text-sm text-gray-900">
+                        <td data-label="Inicial" className="px-4 py-3 text-sm text-gray-900">
                           {venta.inicial ? formatCurrency(venta.inicial, venta.moneda) : '-'}
                         </td>
-                        <td className="px-4 py-3 text-sm text-gray-900">
+                        <td data-label="Saldo" className="px-4 py-3 text-sm text-gray-900">
                           {venta.saldo ? formatCurrency(venta.saldo, venta.moneda) : '-'}
                         </td>
-                        <td className="px-4 py-3 text-sm text-gray-900">
+                        <td data-label="Fecha" className="px-4 py-3 text-sm text-gray-900">
                           {formatDate(venta.fechaVenta)}
                         </td>
-                        <td className="px-4 py-3 text-sm">
+                        <td data-label="Estado" className="px-4 py-3 text-sm">
                           {venta.activo ? (
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
                               Activa
@@ -262,12 +262,12 @@ export function VentasTab({ proyectoId }: VentasTabProps) {
                             </span>
                           )}
                         </td>
-                        <td className="px-4 py-3 text-sm">
+                        <td data-label="Acciones" data-cell="actions" className="px-4 py-3 text-sm">
                           <div className="flex items-center gap-2">
                             {hasCuotas && (
                               <button
                                 onClick={() => toggleExpanded(venta.id)}
-                                className="text-blue-600 hover:text-blue-800 font-medium"
+                                className="inline-flex items-center gap-1 px-2 lg:px-0 text-blue-600 hover:text-blue-800 font-medium"
                                 title={isExpanded ? "Ocultar cuotas" : "Ver cuotas"}
                               >
                                 {isExpanded ? (
@@ -275,15 +275,17 @@ export function VentasTab({ proyectoId }: VentasTabProps) {
                                 ) : (
                                   <ChevronRight className="w-5 h-5" />
                                 )}
+                                <span className="lg:hidden">{isExpanded ? "Ocultar cuotas" : "Ver cuotas"}</span>
                               </button>
                             )}
                             {venta.activo && hasPermission('ventas', 'delete') && (
                               <button
                                 onClick={() => handleRevertir(venta)}
-                                className="text-red-600 hover:text-red-800 font-medium"
+                                className="inline-flex items-center gap-1 px-2 lg:px-0 text-red-600 hover:text-red-800 font-medium"
                                 title="Revertir venta"
                               >
                                 <AlertCircle className="w-5 h-5" />
+                                <span className="lg:hidden">Revertir</span>
                               </button>
                             )}
                           </div>
@@ -293,13 +295,13 @@ export function VentasTab({ proyectoId }: VentasTabProps) {
                       {/* Expanded row for cuotas */}
                       {isExpanded && hasCuotas && (
                         <tr key={`${venta.id}-cuotas`} className="bg-gray-50">
-                          <td colSpan={9} className="px-4 py-4">
-                            <div className="bg-white rounded-lg border border-gray-200 p-4">
+                          <td colSpan={9} className="lg:px-4 lg:py-4">
+                            <div className="bg-white lg:rounded-lg lg:border border-gray-200 lg:p-4">
                               <h4 className="text-sm font-semibold text-gray-900 mb-3">
                                 Cronograma de Cuotas ({venta.cuotas?.length} cuotas)
                               </h4>
                               <div className="overflow-x-auto">
-                                <table className="w-full text-sm">
+                                <table className="table-cards w-full text-sm">
                                   <thead className="bg-gray-100">
                                     <tr>
                                       <th className="px-3 py-2 text-left text-xs font-medium text-gray-600">N° Cuota</th>
@@ -320,29 +322,29 @@ export function VentasTab({ proyectoId }: VentasTabProps) {
 
                                       return (
                                         <tr key={cuota.id} className={`hover:bg-gray-50 ${estaVencida ? 'bg-red-50' : ''}`}>
-                                          <td className="px-3 py-2 text-gray-700">Cuota {cuota.numeroCuota}</td>
-                                          <td className="px-3 py-2 text-gray-900 font-medium">
+                                          <td data-label="N° Cuota" data-cell="title" className="px-3 py-2 text-gray-700">Cuota {cuota.numeroCuota}</td>
+                                          <td data-label="Monto" className="px-3 py-2 text-gray-900 font-medium">
                                             {formatCurrency(cuota.monto, venta.moneda)}
                                           </td>
-                                          <td className={`px-3 py-2 ${estaVencida ? 'text-red-700 font-medium' : 'text-gray-700'}`}>
+                                          <td data-label="Fecha Venc." className={`px-3 py-2 ${estaVencida ? 'text-red-700 font-medium' : 'text-gray-700'}`}>
                                             {formatDate(cuota.fechaVencimiento)}
                                             {estaVencida && <span className="ml-1 text-xs">(Vencida)</span>}
                                           </td>
-                                          <td className="px-3 py-2">
+                                          <td data-label="Estado" className="px-3 py-2">
                                             <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${getStatusBadge(cuota.status)}`}>
                                               {cuota.status}
                                             </span>
                                           </td>
-                                          <td className="px-3 py-2 text-gray-700">
+                                          <td data-label="Pagado" className="px-3 py-2 text-gray-700">
                                             {formatCurrency(cuota.montoPagado, venta.moneda)}
                                           </td>
-                                          <td className="px-3 py-2 text-gray-700 font-medium">
+                                          <td data-label="Pendiente" className="px-3 py-2 text-gray-700 font-medium">
                                             {formatCurrency(montoPendiente, venta.moneda)}
                                           </td>
-                                          <td className={`px-3 py-2 ${cuota.interesMora > 0 ? 'text-red-700 font-semibold' : 'text-gray-700'}`}>
+                                          <td data-label="Mora" className={`px-3 py-2 ${cuota.interesMora > 0 ? 'text-red-700 font-semibold' : 'text-gray-700'}`}>
                                             {cuota.interesMora > 0 ? formatCurrency(cuota.interesMora, venta.moneda) : '-'}
                                           </td>
-                                          <td className="px-3 py-2">
+                                          <td data-label="Acciones" data-cell="actions" className="px-3 py-2">
                                             {puedePagar && (
                                               <button
                                                 onClick={() => handlePagarCuota(cuota, venta.moneda)}

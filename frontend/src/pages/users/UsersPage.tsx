@@ -141,7 +141,7 @@ export function UsersPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-full flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
       </div>
     );
@@ -149,7 +149,7 @@ export function UsersPage() {
 
   if (errorMessage) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-6 text-center">
+      <div className="min-h-full flex flex-col items-center justify-center bg-gray-50 p-6 text-center">
         <ShieldAlert className="w-12 h-12 text-amber-500 mb-4" />
         <h2 className="text-xl font-semibold text-gray-900 mb-2">Acceso restringido</h2>
         <p className="text-gray-600 max-w-md">{errorMessage}</p>
@@ -158,11 +158,11 @@ export function UsersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50/50 pb-12">
+    <div className="min-h-full bg-gray-50/50 pb-12">
       {/* Header */}
       <header className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="p-2.5 bg-primary-50 rounded-xl border border-primary-100">
                 <UsersIcon className="w-7 h-7 text-primary-600" />
@@ -177,7 +177,7 @@ export function UsersPage() {
             {canManageUsers && (
               <button
                 onClick={() => handleOpenModal()}
-                className="flex items-center gap-2 px-4 py-2.5 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition font-medium shadow-sm shadow-primary-600/20"
+                className="flex items-center justify-center gap-2 px-4 py-2.5 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition font-medium shadow-sm shadow-primary-600/20"
               >
                 <Plus className="w-4 h-4" />
                 Nuevo Usuario
@@ -188,9 +188,9 @@ export function UsersPage() {
       </header>
 
       {/* Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
         {users.length === 0 ? (
-          <div className="bg-white rounded-2xl shadow-sm p-12 text-center border border-gray-200">
+          <div className="bg-white rounded-2xl shadow-sm p-6 sm:p-12 text-center border border-gray-200">
             <UsersIcon className="w-16 h-16 text-gray-400 mx-auto mb-4" />
             <h3 className="text-lg font-medium text-gray-900 mb-2">
               No hay usuarios registrados
@@ -200,7 +200,7 @@ export function UsersPage() {
         ) : (
           <div className="bg-white rounded-2xl shadow-sm border border-gray-200/80 overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200">
+              <table className="table-cards min-w-full divide-y divide-gray-200">
                 <thead className="bg-gray-50/80">
                   <tr>
                     <th className="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
@@ -229,7 +229,7 @@ export function UsersPage() {
                 <tbody className="bg-white divide-y divide-gray-100">
                   {users.map((user) => (
                     <tr key={user.id} className="hover:bg-gray-50/70 transition">
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td data-label="Usuario" data-cell="title" className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className="flex-shrink-0 h-9 w-9 bg-primary-100 rounded-full flex items-center justify-center">
                             <span className="text-primary-700 font-bold text-xs">
@@ -245,11 +245,11 @@ export function UsersPage() {
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td data-label="Email" className="px-6 py-4 whitespace-nowrap">
                         <div className="text-sm text-gray-800">{user.email}</div>
                         {user.phone && <div className="text-xs text-gray-400">{user.phone}</div>}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td data-label="Rol" className="px-6 py-4 whitespace-nowrap">
                         <span
                           className={`px-2.5 py-1 text-xs font-medium rounded-full ${
                             roleColors[user.role]
@@ -258,7 +258,7 @@ export function UsersPage() {
                           {roleLabels[user.role]}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td data-label="Sede Asignada" className="px-6 py-4 whitespace-nowrap">
                         {user.workplace ? (
                           <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-700 bg-gray-100 px-2.5 py-1 rounded-lg border border-gray-200">
                             <Building2 className="w-3.5 h-3.5 text-primary-600" />
@@ -268,7 +268,7 @@ export function UsersPage() {
                           <span className="text-xs text-gray-400 italic">Cualquier sede</span>
                         )}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td data-label="Estado" className="px-6 py-4 whitespace-nowrap">
                         <span
                           className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${
                             user.status === UserStatus.ACTIVE
@@ -281,7 +281,7 @@ export function UsersPage() {
                           {statusLabels[user.status]}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td data-label="Último Acceso" className="px-6 py-4 whitespace-nowrap">
                         {user.lastLoginAt ? (
                           <div className="text-xs text-gray-700">
                             <p className="font-medium">
@@ -298,7 +298,7 @@ export function UsersPage() {
                           <span className="text-xs text-gray-400">Sin ingresos</span>
                         )}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                      <td data-label="Acciones" data-cell="actions" className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                         {canManageUsers ? (
                           <div className="flex items-center justify-end gap-1.5">
                             <button
