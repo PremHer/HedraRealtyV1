@@ -150,23 +150,23 @@ export function UserFormModal({ isOpen, onClose, onSuccess, user }: UserFormModa
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-gray-100">
+    <div className="modal-overlay">
+      <div className="modal-panel max-w-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200">
+        <div className="modal-header">
           <h2 className="text-xl font-bold text-gray-900">
             {user ? 'Editar Usuario' : 'Nuevo Usuario'}
           </h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition p-1"
+            aria-label="Cerrar" className="text-gray-400 hover:text-gray-600 transition p-1"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="modal-body space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
@@ -281,6 +281,7 @@ export function UserFormModal({ isOpen, onClose, onSuccess, user }: UserFormModa
               <input
                 type="text"
                 name="dni"
+                inputMode="numeric"
                 value={formData.dni}
                 onChange={handleChange}
                 maxLength={8}
@@ -337,7 +338,7 @@ export function UserFormModal({ isOpen, onClose, onSuccess, user }: UserFormModa
           </div>
 
           {/* Footer */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-200 mt-6">
+          <div className="modal-footer">
             <button
               type="button"
               onClick={onClose}

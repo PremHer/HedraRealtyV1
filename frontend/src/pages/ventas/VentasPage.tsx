@@ -74,9 +74,9 @@ export function VentasPage() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-3">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Ventas</h1>
           <p className="text-gray-600 mt-1">Gestion de ventas de lotes</p>
@@ -130,7 +130,7 @@ export function VentasPage() {
           <div className="flex items-end">
             <button
               onClick={loadData}
-              className="flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition"
+              className="w-full md:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition"
             >
               <RefreshCw className="w-4 h-4" />
               Actualizar
@@ -149,7 +149,7 @@ export function VentasPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="table-cards w-full">
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -187,16 +187,16 @@ export function VentasPage() {
               <tbody className="bg-white divide-y divide-gray-200">
                 {ventas.map((venta) => (
                   <tr key={venta.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-3 text-sm text-gray-900">
+                    <td data-label="Proyecto" className="px-4 py-3 text-sm text-gray-900">
                       {venta.proyecto?.nombre || '-'}
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-900">
+                    <td data-label="Lote" className="px-4 py-3 text-sm text-gray-900">
                       {venta.lote?.manzana?.codigo || '-'}-{venta.lote?.numero || '-'}
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-900">
+                    <td data-label="Cliente" data-cell="title" className="px-4 py-3 text-sm text-gray-900">
                       {venta.cliente?.nombres} {venta.cliente?.apellidos}
                     </td>
-                    <td className="px-4 py-3 text-sm">
+                    <td data-label="Tipo" className="px-4 py-3 text-sm">
                       <span
                         className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                           venta.tipo === 'CONTADO'
@@ -207,19 +207,19 @@ export function VentasPage() {
                         {venta.tipo}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-900">
+                    <td data-label="Precio Lote" className="px-4 py-3 text-sm text-gray-900">
                       {formatCurrency(venta.precioLote, venta.moneda)}
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-900">
+                    <td data-label="Descuento" className="px-4 py-3 text-sm text-gray-900">
                       {formatCurrency(venta.descuento || 0, venta.moneda)}
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-900">
+                    <td data-label="Precio Venta" className="px-4 py-3 text-sm text-gray-900">
                       {formatCurrency(venta.precioVenta, venta.moneda)}
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-900">
+                    <td data-label="Fecha" className="px-4 py-3 text-sm text-gray-900">
                       {formatDate(venta.fechaVenta)}
                     </td>
-                    <td className="px-4 py-3 text-sm">
+                    <td data-label="Estado" className="px-4 py-3 text-sm">
                       {venta.activo ? (
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
                           Activa
@@ -230,14 +230,15 @@ export function VentasPage() {
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-sm">
+                    <td data-label="Acciones" data-cell="actions" className="px-4 py-3 text-sm">
                       {venta.activo && hasPermission('ventas', 'delete') && (
                         <button
                           onClick={() => handleRevertir(venta)}
-                          className="text-red-600 hover:text-red-800 font-medium"
+                          className="inline-flex items-center gap-1 px-2 lg:px-0 text-red-600 hover:text-red-800 font-medium"
                           title="Revertir venta"
                         >
                           <AlertCircle className="w-5 h-5" />
+                          <span className="lg:hidden">Revertir</span>
                         </button>
                       )}
                     </td>
@@ -250,21 +251,21 @@ export function VentasPage() {
       </div>
 
       {/* Summary */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
-          <p className="text-sm text-gray-600">Total Ventas</p>
+      <div className="grid grid-cols-[repeat(3,minmax(min-content,1fr))] gap-2 sm:gap-4">
+        <div className="bg-white rounded-lg shadow-sm flex flex-col justify-between border border-gray-200 p-3 sm:p-4">
+          <p className="text-xs sm:text-sm text-gray-600">Total Ventas</p>
           <p className="text-2xl font-bold text-gray-900 mt-1">
             {ventas.filter((v) => v.activo).length}
           </p>
         </div>
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
-          <p className="text-sm text-gray-600">Ventas al Contado</p>
+        <div className="bg-white rounded-lg shadow-sm flex flex-col justify-between border border-gray-200 p-3 sm:p-4">
+          <p className="text-xs sm:text-sm text-gray-600">Ventas al Contado</p>
           <p className="text-2xl font-bold text-green-600 mt-1">
             {ventas.filter((v) => v.activo && v.tipo === 'CONTADO').length}
           </p>
         </div>
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
-          <p className="text-sm text-gray-600">Ventas Financiadas</p>
+        <div className="bg-white rounded-lg shadow-sm flex flex-col justify-between border border-gray-200 p-3 sm:p-4">
+          <p className="text-xs sm:text-sm text-gray-600">Ventas Financiadas</p>
           <p className="text-2xl font-bold text-blue-600 mt-1">
             {ventas.filter((v) => v.activo && v.tipo === 'FINANCIADO').length}
           </p>

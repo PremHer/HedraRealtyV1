@@ -183,19 +183,19 @@ export function ManzanaFormModal({
   // Modo edición
   if (manzana) {
     return (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-        <div className="bg-white rounded-lg shadow-xl max-w-md w-full">
-          <div className="flex items-center justify-between p-6 border-b">
+      <div className="modal-overlay">
+        <div className="modal-panel max-w-md">
+          <div className="modal-header">
             <h2 className="text-xl font-semibold">Editar Manzana</h2>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 transition"
+              aria-label="Cerrar" className="text-gray-400 hover:text-gray-600 transition"
             >
               <X className="w-6 h-6" />
             </button>
           </div>
 
-          <form onSubmit={handleEditSubmit} className="p-6 space-y-4">
+          <form onSubmit={handleEditSubmit} className="modal-body space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Código <span className="text-red-500">*</span>
@@ -224,7 +224,7 @@ export function ManzanaFormModal({
               />
             </div>
 
-            <div className="flex justify-end gap-3 pt-4">
+            <div className="modal-footer">
               <button
                 type="button"
                 onClick={onClose}
@@ -251,19 +251,19 @@ export function ManzanaFormModal({
   const manzanasPreview = getManzanasToCreate();
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between p-6 border-b">
+    <div className="modal-overlay">
+      <div className="modal-panel max-w-lg">
+        <div className="modal-header">
           <h2 className="text-xl font-semibold">Crear Manzanas</h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition"
+            aria-label="Cerrar" className="text-gray-400 hover:text-gray-600 transition"
           >
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        <div className="p-6 space-y-4">
+        <div className="modal-body space-y-4">
           {/* Advertencia de huecos */}
           {gaps.length > 0 && showGapWarning && (
             <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
@@ -340,7 +340,7 @@ export function ManzanaFormModal({
           </div>
 
           {/* Botones */}
-          <div className="flex justify-end gap-3 pt-4">
+          <div className="modal-footer">
             <button
               type="button"
               onClick={onClose}

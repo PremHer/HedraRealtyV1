@@ -52,21 +52,21 @@ export function PagarComisionModal({ comision, onClose, onSuccess }: PagarComisi
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full">
-        <div className="flex items-center justify-between p-6 border-b border-gray-200">
+    <div className="modal-overlay">
+      <div className="modal-panel max-w-2xl">
+        <div className="modal-header">
           <h2 className="text-xl font-semibold text-gray-900">Registrar Pago de Comisión</h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition"
+            aria-label="Cerrar" className="text-gray-400 hover:text-gray-600 transition"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6">
+        <form onSubmit={handleSubmit} className="modal-body space-y-6">
           {/* Información de la comisión */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
             <h3 className="text-sm font-medium text-blue-900 mb-3">Detalles de la Comisión</h3>
             <div className="grid grid-cols-2 gap-4 text-sm">
               <div>
@@ -130,7 +130,7 @@ export function PagarComisionModal({ comision, onClose, onSuccess }: PagarComisi
           </div>
 
           {/* Botones */}
-          <div className="flex justify-end gap-3 mt-6">
+          <div className="modal-footer">
             <button
               type="button"
               onClick={onClose}

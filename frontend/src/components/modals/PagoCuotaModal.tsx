@@ -72,16 +72,16 @@ export function PagoCuotaModal({ cuota, moneda, onClose, onSuccess }: PagoCuotaM
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-lg w-full">
-        <div className="flex items-center justify-between p-6 border-b border-gray-200">
+    <div className="modal-overlay">
+      <div className="modal-panel max-w-lg">
+        <div className="modal-header">
           <h2 className="text-xl font-semibold text-gray-900">Registrar Pago de Cuota</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition">
+          <button onClick={onClose} aria-label="Cerrar" className="text-gray-400 hover:text-gray-600 transition">
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="modal-body space-y-4">
           {/* Información de la cuota */}
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 space-y-2">
             <div className="flex justify-between text-sm">
@@ -112,7 +112,7 @@ export function PagoCuotaModal({ cuota, moneda, onClose, onSuccess }: PagoCuotaM
                 type="number"
                 value={monto}
                 onChange={(e) => setMonto(e.target.value)}
-                className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                className="flex-1 min-w-0 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 required
                 step="0.01"
                 min="0"
@@ -194,7 +194,7 @@ export function PagoCuotaModal({ cuota, moneda, onClose, onSuccess }: PagoCuotaM
           </div>
 
           {/* Botones */}
-          <div className="flex justify-end gap-3 pt-4 border-t border-gray-200">
+          <div className="modal-footer">
             <button
               type="button"
               onClick={onClose}

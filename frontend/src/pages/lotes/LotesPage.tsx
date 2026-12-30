@@ -104,11 +104,11 @@ export function LotesPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Lotes</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Lotes</h1>
           <p className="text-gray-600 mt-1">Gestión de inventario de lotes</p>
         </div>
         {canManage && (
@@ -124,7 +124,7 @@ export function LotesPage() {
 
       {/* Filters */}
       <div className="bg-white rounded-lg shadow p-4">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
           <label className="text-sm font-medium text-gray-700">
             Filtrar por estado:
           </label>
@@ -145,7 +145,7 @@ export function LotesPage() {
       {/* Table */}
       <div className="bg-white rounded-lg shadow overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full">
+          <table className="table-cards w-full">
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -181,35 +181,35 @@ export function LotesPage() {
               ) : (
                 lotes.map((lote) => (
                   <tr key={lote.id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4 whitespace-nowrap">
+                    <td data-label="Proyecto" className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-gray-900">
                         {lote.manzana?.proyecto?.nombre || '-'}
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
+                    <td data-label="Manzana" className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-gray-900">
                         {lote.manzana?.codigo} - {lote.manzana?.nombre}
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
+                    <td data-label="Lote" data-cell="title" className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-gray-900">
                         {lote.numero}
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
+                    <td data-label="Área (m²)" className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-gray-900">
                         {lote.area.toFixed(2)}
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
+                    <td data-label="Precio" className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-gray-900">
                         S/ {lote.precio.toLocaleString()}
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
+                    <td data-label="Estado" className="px-6 py-4 whitespace-nowrap">
                       {getStatusBadge(lote.status)}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <td data-label="Acciones" data-cell="actions" className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       {canManage || canDelete ? (
                         <div className="flex items-center justify-end gap-2">
                           {lote.ubicacion && (

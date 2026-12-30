@@ -103,18 +103,18 @@ export function ComisionesTab({ proyectoId }: ComisionesTabProps) {
   const hayFiltrosActivos = filtroPromotor || filtroEstado;
 
   return (
-    <div className="space-y-6">
+    <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
       {/* Estadísticas */}
       {resumen && (
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-2 sm:gap-4">
+          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-3 sm:p-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
+              <div className="hidden sm:block p-2 bg-blue-100 rounded-lg">
                 <TrendingUp className="w-5 h-5 text-blue-600" />
               </div>
               <div>
                 <p className="text-sm text-gray-600">Total Comisiones</p>
-                <p className="text-xl font-semibold text-gray-900">
+                <p className="text-sm min-[360px]:text-base sm:text-xl font-semibold text-gray-900">
                   {formatCurrency(resumen.totalComisiones)}
                 </p>
                 <p className="text-xs text-gray-500">{resumen.cantidadTotal} comisiones</p>
@@ -122,14 +122,14 @@ export function ComisionesTab({ proyectoId }: ComisionesTabProps) {
             </div>
           </div>
 
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-3 sm:p-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-green-100 rounded-lg">
+              <div className="hidden sm:block p-2 bg-green-100 rounded-lg">
                 <CheckCircle className="w-5 h-5 text-green-600" />
               </div>
               <div>
                 <p className="text-sm text-gray-600">Pagadas</p>
-                <p className="text-xl font-semibold text-green-600">
+                <p className="text-sm min-[360px]:text-base sm:text-xl font-semibold text-green-600">
                   {formatCurrency(resumen.totalPagado)}
                 </p>
                 <p className="text-xs text-gray-500">{resumen.cantidadPagadas} pagos</p>
@@ -137,14 +137,14 @@ export function ComisionesTab({ proyectoId }: ComisionesTabProps) {
             </div>
           </div>
 
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-3 sm:p-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-orange-100 rounded-lg">
+              <div className="hidden sm:block p-2 bg-orange-100 rounded-lg">
                 <Clock className="w-5 h-5 text-orange-600" />
               </div>
               <div>
                 <p className="text-sm text-gray-600">Pendientes</p>
-                <p className="text-xl font-semibold text-orange-600">
+                <p className="text-sm min-[360px]:text-base sm:text-xl font-semibold text-orange-600">
                   {formatCurrency(resumen.totalPendiente)}
                 </p>
                 <p className="text-xs text-gray-500">{resumen.cantidadPendientes} pendientes</p>
@@ -152,14 +152,14 @@ export function ComisionesTab({ proyectoId }: ComisionesTabProps) {
             </div>
           </div>
 
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-3 sm:p-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-purple-100 rounded-lg">
+              <div className="hidden sm:block p-2 bg-purple-100 rounded-lg">
                 <DollarSign className="w-5 h-5 text-purple-600" />
               </div>
               <div>
                 <p className="text-sm text-gray-600">% Pagado</p>
-                <p className="text-xl font-semibold text-purple-600">
+                <p className="text-sm min-[360px]:text-base sm:text-xl font-semibold text-purple-600">
                   {resumen.totalComisiones > 0
                     ? ((resumen.totalPagado / resumen.totalComisiones) * 100).toFixed(1)
                     : 0}
@@ -238,9 +238,9 @@ export function ComisionesTab({ proyectoId }: ComisionesTabProps) {
           </div>
         </div>
       ) : (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="table-cards w-full">
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">
@@ -269,7 +269,7 @@ export function ComisionesTab({ proyectoId }: ComisionesTabProps) {
               <tbody className="divide-y divide-gray-200">
                 {comisiones.map((comision) => (
                   <tr key={comision.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-3 text-sm">
+                    <td data-label="Promotor" data-cell="title" className="px-4 py-3 text-sm">
                       <div>
                         <p className="font-medium text-gray-900">
                           {comision.promotor.tipo === 'EMPLEADO'
@@ -280,7 +280,7 @@ export function ComisionesTab({ proyectoId }: ComisionesTabProps) {
                         <p className="text-xs text-gray-500">{comision.promotor.tipo}</p>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-sm">
+                    <td data-label="Venta" className="px-4 py-3 text-sm">
                       <div>
                         <p className="text-gray-900">
                           Mz. {comision.venta.lote.manzana.nombre} - Lote {comision.venta.lote.numero}
@@ -290,13 +290,13 @@ export function ComisionesTab({ proyectoId }: ComisionesTabProps) {
                         </p>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-900">
+                    <td data-label="Cliente" className="px-4 py-3 text-sm text-gray-900">
                       {comision.venta.cliente.firstName} {comision.venta.cliente.lastName}
                     </td>
-                    <td className="px-4 py-3 text-sm font-semibold text-gray-900">
+                    <td data-label="Monto" className="px-4 py-3 text-sm font-semibold text-gray-900">
                       {formatCurrency(comision.monto, comision.venta.moneda)}
                     </td>
-                    <td className="px-4 py-3 text-sm">
+                    <td data-label="Estado" className="px-4 py-3 text-sm">
                       {comision.pagado ? (
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
                           Pagada
@@ -307,10 +307,10 @@ export function ComisionesTab({ proyectoId }: ComisionesTabProps) {
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-700">
+                    <td data-label="Fecha Pago" className="px-4 py-3 text-sm text-gray-700">
                       {comision.fechaPago ? formatDate(comision.fechaPago) : '-'}
                     </td>
-                    <td className="px-4 py-3 text-sm">
+                    <td data-label="Acciones" data-cell="actions" className="px-4 py-3 text-sm">
                       {comision.pagado ? (
                         <button
                           onClick={() => handleRevertir(comision)}

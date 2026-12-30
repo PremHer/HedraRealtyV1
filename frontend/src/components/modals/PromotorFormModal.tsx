@@ -112,18 +112,18 @@ export function PromotorFormModal({ promotor, onClose, onSuccess }: PromotorForm
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-md w-full">
-        <div className="flex items-center justify-between p-6 border-b border-gray-200">
+    <div className="modal-overlay">
+      <div className="modal-panel max-w-md">
+        <div className="modal-header">
           <h2 className="text-xl font-semibold text-gray-900">
             {promotor ? 'Editar Promotor' : 'Nuevo Promotor'}
           </h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition">
+          <button onClick={onClose} aria-label="Cerrar" className="text-gray-400 hover:text-gray-600 transition">
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="modal-body space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Tipo de Promotor <span className="text-red-500">*</span>
@@ -194,7 +194,7 @@ export function PromotorFormModal({ promotor, onClose, onSuccess }: PromotorForm
           ) : (
             // Campos para INDEPENDIENTE
             <>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Nombres <span className="text-red-500">*</span>
@@ -223,7 +223,7 @@ export function PromotorFormModal({ promotor, onClose, onSuccess }: PromotorForm
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     DNI <span className="text-red-500">*</span>
@@ -231,6 +231,7 @@ export function PromotorFormModal({ promotor, onClose, onSuccess }: PromotorForm
                   <input
                     type="text"
                     name="dni"
+                    inputMode="numeric"
                     value={formData.dni}
                     onChange={handleChange}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
@@ -281,7 +282,7 @@ export function PromotorFormModal({ promotor, onClose, onSuccess }: PromotorForm
             </>
           )}
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-gray-200">
+          <div className="modal-footer">
             <button
               type="button"
               onClick={onClose}

@@ -93,18 +93,18 @@ export function ProyectosPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-full flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-full bg-gray-50">
       {/* Header */}
       <header className="bg-white shadow">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <FolderKanban className="w-8 h-8 text-primary-600" />
               <h1 className="text-2xl font-bold text-gray-900">Proyectos</h1>
@@ -121,9 +121,9 @@ export function ProyectosPage() {
       </header>
 
       {/* Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
         {proyectos.length === 0 ? (
-          <div className="bg-white rounded-lg shadow-sm p-12 text-center">
+          <div className="bg-white rounded-lg shadow-sm p-6 sm:p-12 text-center">
             <FolderKanban className="w-16 h-16 text-gray-400 mx-auto mb-4" />
             <h3 className="text-lg font-medium text-gray-900 mb-2">
               No hay proyectos registrados
@@ -133,17 +133,17 @@ export function ProyectosPage() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {proyectos.map((proyecto) => (
               <div
                 key={proyecto.id}
-                className="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition cursor-pointer"
+                className="bg-white rounded-lg shadow-sm p-4 sm:p-6 hover:shadow-md transition cursor-pointer"
                 onClick={() => navigate(`/proyectos/${proyecto.id}`)}
               >
                 <div className="flex items-start justify-between mb-4">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-2">
-                      <h3 className="text-lg font-semibold text-gray-900">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <h3 className="min-w-0 break-words text-lg font-semibold text-gray-900">
                         {proyecto.nombre}
                       </h3>
                       <span
@@ -188,7 +188,7 @@ export function ProyectosPage() {
 
                 {proyecto.direccion && (
                   <div className="flex items-center gap-2 text-sm text-gray-600 mb-3">
-                    <MapPin className="w-4 h-4" />
+                    <MapPin className="w-4 h-4 flex-shrink-0" />
                     <span className="line-clamp-1">{proyecto.direccion}</span>
                   </div>
                 )}

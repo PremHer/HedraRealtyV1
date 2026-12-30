@@ -58,17 +58,18 @@ export function ProyectoDetailPage() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
       {/* Header */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-2 sm:gap-4">
         <button
           onClick={() => navigate('/proyectos')}
-          className="p-2 hover:bg-gray-100 rounded-lg transition"
+          aria-label="Volver a proyectos"
+          className="flex-shrink-0 p-2 hover:bg-gray-100 rounded-lg transition"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">{proyecto.nombre}</h1>
+        <div className="min-w-0">
+          <h1 className="break-words text-2xl sm:text-3xl font-bold text-gray-900">{proyecto.nombre}</h1>
           <p className="text-gray-600 mt-1">
             {proyecto.empresa?.razonSocial} • {proyecto.tipo}
           </p>
@@ -76,16 +77,19 @@ export function ProyectoDetailPage() {
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-gray-200">
-        <nav className="-mb-px flex space-x-8">
+      <div className="-mx-4 sm:mx-0 border-b border-gray-200 overflow-x-auto scrollbar-none">
+        <nav className="flex w-max gap-6 sm:gap-8 px-4 sm:px-0">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             return (
               <button
                 key={tab.key}
-                onClick={() => setActiveTab(tab.key)}
+                onClick={(e) => {
+                  setActiveTab(tab.key);
+                  e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center' });
+                }}
                 className={`
-                  flex items-center gap-2 py-4 px-1 border-b-2 font-medium text-sm transition
+                  flex items-center gap-2 py-3 sm:py-4 px-1 whitespace-nowrap border-b-2 font-medium text-sm transition
                   ${
                     activeTab === tab.key
                       ? 'border-primary-600 text-primary-600'
@@ -104,7 +108,7 @@ export function ProyectoDetailPage() {
       {/* Tab Content */}
       <div className="bg-white rounded-lg shadow">
         {activeTab === 'general' && (
-          <div className="p-6 space-y-6">
+          <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label className="text-sm font-medium text-gray-700">Descripción</label>

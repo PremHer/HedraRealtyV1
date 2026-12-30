@@ -59,9 +59,9 @@ export function PromotoresPage() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-3">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Promotores</h1>
           <p className="text-gray-600 mt-1">Gestión de promotores de ventas</p>
@@ -87,7 +87,7 @@ export function PromotoresPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="table-cards w-full">
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -119,16 +119,16 @@ export function PromotoresPage() {
               <tbody className="bg-white divide-y divide-gray-200">
                 {promotores.map((promotor) => (
                   <tr key={promotor.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-3 text-sm text-gray-900">
+                    <td data-label="Promotor" data-cell="title" className="px-4 py-3 text-sm text-gray-900">
                       {promotor.nombres} {promotor.apellidos}
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-900">
+                    <td data-label="Email" className="px-4 py-3 text-sm text-gray-900">
                       {promotor.email || promotor.user?.email || '-'}
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-900">
+                    <td data-label="DNI" className="px-4 py-3 text-sm text-gray-900">
                       {promotor.dni}
                     </td>
-                    <td className="px-4 py-3 text-sm">
+                    <td data-label="Tipo" className="px-4 py-3 text-sm">
                       <span
                         className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                           promotor.tipo === 'EMPLEADO'
@@ -139,13 +139,13 @@ export function PromotoresPage() {
                         {tipoLabels[promotor.tipo]}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-900">
+                    <td data-label="Teléfono" className="px-4 py-3 text-sm text-gray-900">
                       {promotor.telefono || promotor.user?.phone || '-'}
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-900">
+                    <td data-label="Comisiones" className="px-4 py-3 text-sm text-gray-900">
                       {promotor._count?.comisiones || 0}
                     </td>
-                    <td className="px-4 py-3 text-sm">
+                    <td data-label="Estado" className="px-4 py-3 text-sm">
                       <span
                         className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                           promotor.activo
@@ -156,7 +156,7 @@ export function PromotoresPage() {
                         {promotor.activo ? 'Activo' : 'Inactivo'}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-sm">
+                    <td data-label="Acciones" data-cell="actions" className="px-4 py-3 text-sm">
                       {hasPermission('users', 'manage') && (
                         <div className="flex items-center gap-2">
                           <button

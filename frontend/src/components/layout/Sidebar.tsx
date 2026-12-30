@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -12,12 +13,23 @@ import {
   Award,
   ShieldCheck,
   MapPin,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 
-export function Sidebar() {
+interface SidebarProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export function Sidebar({ isOpen, onClose }: SidebarProps) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (isOpen) closeButtonRef.current?.focus();
+  }, [isOpen]);
 
   const isSuperAdminOrAdmin =
     user?.role === 'SUPER_ADMIN' || user?.role === 'ADMIN';
@@ -46,9 +58,20 @@ export function Sidebar() {
   };
 
   return (
-    <div className="w-64 bg-gray-900 text-white flex flex-col h-screen select-none">
+    <>
+      {/* Fondo del cajón (móvil y tablet) */}
+      {isOpen && (
+        <div className="fixed inset-0 z-40 bg-black/60 lg:hidden" onClick={onClose} aria-hidden="true" />
+      )}
+
+      <div
+        id="menu-principal"
+        className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-gray-900 text-white flex flex-col select-none pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] transition-[transform,visibility] duration-200 motion-reduce:transition-none lg:static lg:z-auto lg:w-64 lg:flex-shrink-0 lg:translate-x-0 lg:visible lg:transition-none ${
+          isOpen ? 'translate-x-0 visible' : '-translate-x-full invisible'
+        }`}
+      >
       {/* Logo */}
-      <div className="p-6 border-b border-gray-800 flex items-center gap-3">
+      <div className="p-4 lg:p-6 border-b border-gray-800 flex items-center gap-3">
         <div className="w-9 h-9 rounded-xl bg-primary-600 flex items-center justify-center font-bold text-lg text-white shadow-md shadow-primary-600/30">
           H
         </div>
@@ -56,6 +79,15 @@ export function Sidebar() {
           <h1 className="text-lg font-bold leading-none">Hedra Realty</h1>
           <p className="text-xs text-gray-400 mt-1">Control Inmobiliario</p>
         </div>
+        <button
+          ref={closeButtonRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Cerrar menú"
+          className="ml-auto p-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition lg:hidden"
+        >
+          <X className="w-5 h-5" />
+        </button>
       </div>
 
       {/* Navigation */}
@@ -64,8 +96,9 @@ export function Sidebar() {
           <NavLink
             key={item.to}
             to={item.to}
+            onClick={onClose}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+              `flex items-center gap-3 px-3.5 py-3 lg:py-2.5 rounded-xl text-sm font-medium transition ${
                 isActive
                   ? 'bg-primary-600 text-white shadow-sm shadow-primary-600/30'
                   : 'text-gray-300 hover:bg-gray-800 hover:text-white'
@@ -100,6 +133,7 @@ export function Sidebar() {
           <span>Cerrar Sesión</span>
         </button>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
